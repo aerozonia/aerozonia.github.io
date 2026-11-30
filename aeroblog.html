@@ -116,6 +116,9 @@
       </div> <!-- fecha .post-wrapper -->
     </div> <!-- fecha .post.post-com-imagem -->
 
+    <!-- NOVOS POSTS CARREGADOS DO posts.json -->
+    <div id="posts-dinamicos"></div>
+
     <!-- Botão de voltar (AGORA FORA DO POST) -->
     <div class="back-button">
       <a href="main.html">← voltar</a>
@@ -137,7 +140,7 @@
 
   <!-- SCRIPTS -->
   <script>
-    // Modal robusto (substitui o script antigo do modal)
+    // Modal robusto (mantido exatamente como estava)
     (function(){
       const modal = document.getElementById('image-modal');
       const modalImg = document.getElementById('modal-img');
@@ -187,92 +190,138 @@
   </script>
 
   <script>
-    // Script "Leia mais" — mantido como estava (não alterei)
-    // Seleciona todos os posts normais (exceto destaque)
-    document.querySelectorAll(".post:not(.destaque)").forEach(post => {
+    // Script "Leia mais" (compatível com posts estáticos e posts vindos do JSON)
+    function aplicarLeiaMais() {
+      document.querySelectorAll(".post:not(.destaque)").forEach(post => {
+        if (post.querySelector(".leia-mais-btn")) return;
 
-      // pega todos os parágrafos
-      const paragrafos = post.querySelectorAll("p");
+        // Post com imagem
+        if (post.classList.contains("post-com-imagem")) {
+          const wrapper = post.querySelector(".post-text");
+          if (!wrapper) return;
+          const originalHTML = wrapper.innerHTML;
 
-      // junta em um bloco único
-      let conteudo = "";
-      paragrafos.forEach(p => conteudo += `<p>${p.innerHTML}</p>`);
+          if (originalHTML.length > 380) {
+            const textoReduzido = document.createElement("div");
+            textoReduzido.classList.add("texto-reduzido");
+            textoReduzido.innerHTML = originalHTML;
 
-      // se for curto, não faz nada
-      if (conteudo.length < 380) return;
+            wrapper.innerHTML = "";
+            wrapper.appendChild(textoReduzido);
 
-      // cria container reduzido
-      const wrapper = document.createElement("div");
-      wrapper.classList.add("texto-reduzido");
-      wrapper.innerHTML = conteudo;
+            const btn = document.createElement("span");
+            btn.classList.add("leia-mais-btn");
+            btn.textContent = "Leia mais";
+            wrapper.appendChild(btn);
 
-      // limpa HTML original
-      paragrafos.forEach(p => p.remove());
-
-      // adiciona o novo bloco
-      post.appendChild(wrapper);
-
-      // botão leia mais
-      const btn = document.createElement("span");
-      btn.classList.add("leia-mais-btn");
-      btn.innerText = "Leia mais";
-      post.appendChild(btn);
-
-      // evento do botão
-      btn.addEventListener("click", () => {
-        wrapper.classList.toggle("texto-expandido");
-
-        if (wrapper.classList.contains("texto-expandido")) {
-          btn.innerText = "Mostrar menos";
-          wrapper.style.maxHeight = "none";
-
-          wrapper.style.overflow = "visible";
-          wrapper.style.paddingBottom = "10px";
-          wrapper.style.transition = "max-height .4s ease";
-          wrapper.style.setProperty("--fade", "none");
-          wrapper.classList.remove("texto-reduzido");
-        } else {
-          btn.innerText = "Leia mais";
-          wrapper.style.maxHeight = "120px";
-          wrapper.style.overflow = "hidden";
-          wrapper.classList.add("texto-reduzido");
+            btn.addEventListener("click", () => {
+              textoReduzido.classList.toggle("texto-expandido");
+              btn.textContent = textoReduzido.classList.contains("texto-expandido")
+                ? "Mostrar menos"
+                : "Leia mais";
+            });
+          }
+          return;
         }
-      });
 
-    });
+        // Post normal (sem imagem)
+        const paragrafos = post.querySelectorAll("p");
+        let conteudo = "";
+        paragrafos.forEach(p => {
+          conteudo += `<p>${p.innerHTML}</p>`;
+        });
 
-    document.querySelectorAll(".post-com-imagem").forEach(post => {
-      const wrapper = post.querySelector(".post-text");
-      const originalHTML = wrapper.innerHTML;
+        if (conteudo.length < 380) return;
 
-      // Se o conteúdo for maior que 380 caracteres, aplica "Leia mais"
-      if(originalHTML.length > 380) {
-        // Cria área reduzida
-        const textoReduzido = document.createElement("div");
-        textoReduzido.classList.add("texto-reduzido");
-        textoReduzido.innerHTML = originalHTML;
+        const wrapper = document.createElement("div");
+        wrapper.classList.add("texto-reduzido");
+        wrapper.innerHTML = conteudo;
 
-        // Limpa e adiciona ao post
-        wrapper.innerHTML = "";
-        wrapper.appendChild(textoReduzido);
+        paragrafos.forEach(p => p.remove());
+        post.appendChild(wrapper);
 
-        // Cria botão
         const btn = document.createElement("span");
         btn.classList.add("leia-mais-btn");
-        btn.textContent = "Leia mais";
-        wrapper.appendChild(btn);
+        btn.innerText = "Leia mais";
+        post.appendChild(btn);
 
-        // Evento do botão
-        btn.addEventListener('click', () => {
-          textoReduzido.classList.toggle('texto-expandido');
-          if(textoReduzido.classList.contains('texto-expandido')){
-            btn.textContent = 'Mostrar menos';
+        btn.addEventListener("click", () => {
+          wrapper.classList.toggle("texto-expandido");
+
+          if (wrapper.classList.contains("texto-expandido")) {
+            btn.innerText = "Mostrar menos";
+            wrapper.style.maxHeight = "none";
+            wrapper.style.overflow = "visible";
+            wrapper.style.paddingBottom = "10px";
+            wrapper.style.transition = "max-height .4s ease";
+            wrapper.style.setProperty("--fade", "none");
+            wrapper.classList.remove("texto-reduzido");
           } else {
-            btn.textContent = 'Leia mais';
+            btn.innerText = "Leia mais";
+            wrapper.style.maxHeight = "120px";
+            wrapper.style.overflow = "hidden";
+            wrapper.classList.add("texto-reduzido");
           }
         });
-      }
-    });
+      });
+    }
+
+    // Carrega os posts do posts.json
+    (function () {
+      const container = document.getElementById("posts-dinamicos");
+
+      aplicarLeiaMais();
+
+      if (!container) return;
+
+      fetch("posts.json")
+        .then(resposta => resposta.json())
+        .then(posts => {
+          posts.forEach(post => {
+            if (post.oculto) return;
+            const paragrafosHtml = (post.paragrafos || [])
+              .map(p => `<p>${p}</p>`)
+              .join("");
+
+            const temImagem = post.imagem && post.imagem.trim() !== "";
+            const article = document.createElement("div");
+
+            if (temImagem) {
+              article.className = "post post-com-imagem";
+              article.innerHTML = `
+                <div class="post-wrapper">
+                  <div class="post-img-container">
+                    <img
+                      src="${post.imagem}"
+                      alt="${post.alt || post.titulo || "Imagem do post"}"
+                      class="post-img clickable-image"
+                    />
+                  </div>
+                  <div class="post-text">
+                    <time>${post.data || ""}</time>
+                    <h4>${post.titulo || ""}</h4>
+                    ${paragrafosHtml}
+                  </div>
+                </div>
+              `;
+            } else {
+              article.className = "post";
+              article.innerHTML = `
+                <time>${post.data || ""}</time>
+                <h4>${post.titulo || ""}</h4>
+                ${paragrafosHtml}
+              `;
+            }
+
+            container.appendChild(article);
+          });
+
+          aplicarLeiaMais();
+        })
+        .catch(erro => {
+          console.error("Erro ao carregar posts.json:", erro);
+        });
+    })();
   </script>
 
 </body>

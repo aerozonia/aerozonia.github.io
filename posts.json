@@ -1,0 +1,22 @@
+[
+  {
+    "titulo": ":: LOG 04 ::",
+    "data": "30 de novembro de 2026",
+    "imagem": "",
+    "alt": "",
+    "paragrafos": [
+      "Primeiro parágrafo do novo post.",
+      "Segundo parágrafo do novo post."
+    ]
+  },
+  {
+    "oculto": true,
+    "titulo": ":: LOG 05 ::",
+    "data": "01 de dezembro de 2026",
+    "imagem": "./imagens/exemplo.png",
+    "alt": "Descrição da imagem",
+    "paragrafos": [
+      "Esse aqui já vem com imagem do lado, igual ao LOG 03."
+    ]
+  }
+]
