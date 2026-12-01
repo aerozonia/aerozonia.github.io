@@ -339,3 +339,40 @@ a:active{
 
   .back-button{ align-self:center; }
 }
+
+/* TRECHO ADICIONADO PARA CORRIGIR A BARRA DE ROLAGEM */
+
+
+/* ================= AJUSTES MOBILE ================= */
+
+@media (max-width: 680px){
+
+  /* Oculta a barra lateral sem desativar a rolagem */
+  html, body{
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  html::-webkit-scrollbar,
+  body::-webkit-scrollbar{
+    display: none;
+    width: 0;
+  }
+
+  /* Reserva espaço para o rodapé */
+  .wrap{
+    padding-bottom: 100px;
+  }
+
+  /* Rodapé fixo na parte inferior */
+  .footer{
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    z-index: 10;
+    background: #050505;
+    padding: 14px 12px;
+  }
+
+}
