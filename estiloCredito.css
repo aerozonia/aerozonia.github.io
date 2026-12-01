@@ -1,3 +1,4 @@
+
 @charset "UTF-8";
 
 :root{
@@ -24,10 +25,12 @@
 
 /* Reset / base */
 *{ box-sizing: border-box; }
+
 html, body{
   height:100%;
   overflow-x:hidden;
 }
+
 body{
   margin:0;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
@@ -45,6 +48,7 @@ body{
   -webkit-tap-highlight-color: transparent;
   cursor: url("./imagens/pontinhacredito.cur"), auto;
 }
+
 body::after{
   content:"";
   position:fixed; inset:0; pointer-events:none; z-index:0;
@@ -64,6 +68,7 @@ body::after{
   justify-content:center;
   flex:1; margin:0 auto;
 }
+
 .wrap > *{ min-width:0; }
 
 /* Left Image Container */
@@ -135,6 +140,7 @@ body::after{
   gap:8px;
   position:relative;
 }
+
 .title::before{
   content:"//";
   position:absolute; left: -25px; top: -2px;
@@ -188,9 +194,11 @@ body::after{
   cursor:pointer;
   position: relative;
 }
+
 .pill::after{
   content:"_";
-  opacity:0; transition: opacity .2s;
+  opacity:0;
+  transition: opacity .2s;
 }
 
 .pill:hover{
@@ -200,7 +208,9 @@ body::after{
   border-color: var(--cyan-neon);
   box-shadow: 2px 2px 0 var(--link);
 }
+
 .pill:hover::after{ opacity: 1; }
+
 .pill:active{
   transform:translate(5px, 5px);
   box-shadow: 0px 0px 0 var(--link);
@@ -220,18 +230,21 @@ body::after{
   position: relative;
   box-shadow: inset 0 0 30px rgba(0,0,0,0.2);
 }
+
 .text-area::before{
   content: "“";
   position: absolute; top: -10px; left: -10px;
   font-size: 40px; color: var(--link);
   opacity: 0.5;
 }
+
 .text-area::after{
   content: "”";
   position: absolute; bottom: -20px; right: -10px;
   font-size: 40px; color: var(--link);
   opacity: 0.5;
 }
+
 .text-area p{ margin:0; }
 
 /* BACK BUTTON - Estilo Etiqueta */
@@ -247,6 +260,7 @@ body::after{
   letter-spacing: 1px;
   text-transform: uppercase;
 }
+
 .back-button:hover{
   background: var(--link);
   color: var(--bg-base);
@@ -266,29 +280,31 @@ body::after{
   border-top: 1px solid rgba(255,255,255,0.05);
 }
 
-/* LINKS GERAIS (fora dos botões) */
+/* LINKS GERAIS */
 a{
   color: var(--link);
   text-decoration:none;
   transition: all .1s ease;
 }
+
 a:hover{
   color: var(--link-hover);
   cursor: url("./imagens/cursorCREDITO02.png"), auto;
 }
+
 a:active{
   color: var(--link-active);
   transform: scale(.97);
 }
 
-/* ================= Responsividade ================= */
+/* ================= RESPONSIVIDADE ================= */
 
 @media (max-width: 680px){
 
   .wrap{
     flex-direction:column;
     gap: 30px;
-    padding: 30px 16px;
+    padding: 30px 16px 100px;
   }
 
   .portrait{ order:-1; }
@@ -298,6 +314,7 @@ a:active{
     height:280px;
     padding: 12px;
   }
+
   .imgbox::before{
     inset: 5px;
   }
@@ -323,6 +340,7 @@ a:active{
     grid-template-columns: repeat(2, 1fr);
     gap: 12px;
   }
+
   .pill{
     font-size: 11px;
     min-height: 40px;
@@ -335,44 +353,43 @@ a:active{
     font-size: 15px;
     padding: 16px;
   }
-  .text-area::before, .text-area::after{ font-size: 32px; }
+
+  .text-area::before,
+  .text-area::after{
+    font-size: 32px;
+  }
 
   .back-button{ align-self:center; }
-}
 
-/* TRECHO ADICIONADO PARA CORRIGIR A BARRA DE ROLAGEM */
-
-
-/* ================= AJUSTES MOBILE ================= */
-
-@media (max-width: 680px){
-
-  /* Oculta a barra lateral sem desativar a rolagem */
-  html, body{
-    scrollbar-width: none;
-    -ms-overflow-style: none;
+  /* Ocultar barra de rolagem no mobile */
+  html,
+  body{
+    scrollbar-width: none !important;
+    -ms-overflow-style: none !important;
   }
 
   html::-webkit-scrollbar,
   body::-webkit-scrollbar{
-    display: none;
-    width: 0;
+    display:none !important;
+    width:0 !important;
+    height:0 !important;
   }
 
-  /* Reserva espaço para o rodapé */
-  .wrap{
-    padding-bottom: 100px;
-  }
-
-  /* Rodapé fixo na parte inferior */
+  /* Rodapé fixo e transparente no mobile */
   .footer{
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    width: 100%;
-    z-index: 10;
-    background: #050505;
-    padding: 14px 12px;
+    position:fixed;
+    bottom:0;
+    left:0;
+    width:100%;
+    z-index:10;
+    background:transparent;
+    padding:12px;
+    border-top:1px solid rgba(255,255,255,0.05);
+    pointer-events:none;
+  }
+
+  .footer p{
+    margin:0;
   }
 
 }
