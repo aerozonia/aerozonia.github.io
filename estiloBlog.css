@@ -22,7 +22,7 @@ html,body{
   color: var(--soft-white);
   -webkit-font-smoothing:antialiased;
   -moz-osx-font-smoothing:grayscale;
-  cursor: url('./imagens/cursorpontinha.png'), auto;
+  cursor: url('./imagens/cursorStar.png'), auto;
 }
 body{
   padding:0;
@@ -99,7 +99,7 @@ nav{
   border:1px solid rgba(255,255,255,0.07);
 }
 nav a{
-  cursor: url('./imagens/cursormaozinha.png'), auto;
+  cursor: url('./imagens/pointerStar.png'), auto;
   color:var(--pure-white); margin:0 .9rem; font-weight:700;
   text-transform:uppercase; letter-spacing:.8px;
   font-size:13px; text-decoration:none; display:inline-block;
@@ -299,7 +299,7 @@ nav a:hover{
   font-family: 'Courier New', monospace;
   font-size: 0.85rem;
   font-weight: 700;
-  cursor: url('./imagens/cursormaozinha.png'), pointer;
+  cursor: url('./imagens/pointerStar.png'), pointer;
   user-select: none;
   text-decoration: none;
   transition: all .2s ease;
@@ -318,6 +318,7 @@ nav a:hover{
 /* ==== BACK BUTTON ==== */
 .back-button{text-align:center;margin:2rem 0;}
 .back-button a{
+  cursor: url('./imagens/pointerStar.png'), pointer;
   text-decoration:none;
   background: linear-gradient(180deg, rgba(136,176,189,0.1), rgba(217,137,189,0.08));
   color: var(--soft-white);
