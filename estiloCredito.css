@@ -285,6 +285,17 @@ a:active{
 
 @media (max-width: 680px){
 
+  /* Oculta a barra de rolagem no mobile mantendo a rolagem ativa */
+  html, body {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  html::-webkit-scrollbar,
+  body::-webkit-scrollbar {
+    display: none;
+  }
+
   .wrap{
     flex-direction:column;
     gap: 30px;
