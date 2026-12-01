@@ -1,49 +1,25 @@
 @charset "UTF-8";
 
-
-
-
 :root{
+  /* Cores base */
+  --bg-base:      #050505;
+  --bg-deep:      #003b46;
+  --accent:       #e7f9fb;
+  --muted:        rgba(231,249,251,0.75);
+  --link:         #f7d038;
+  --link-hover:   #ffec7a;
+  --link-active:  #d8b728;
+  --cyan-neon:    #37d5d3;
+  --pink-accent:  #D989BD;
+  --card-shadow:  0 10px 24px rgba(0,0,0,0.35);
 
-  /* Fundo inspirado no pôster:
-     Preto profundo → azul petróleo escuro */
-  --bg: linear-gradient(180deg, #050505 0%, #003b46 100%);
-
-  /* Textos */
-  --accent: #e7f9fb; 
-  --muted: rgba(231,249,251,0.7);
+  /* Layout */
   --max-w: 1100px;
-
-  /* Pills */
-  --pill-bg: #055f6a;
-  --pill-border: rgba(247,208,56,0.25);
-  --pill-hover: #03707c;
-  --pill-active: #02444d;
-
-  /* Links */
-  --link: #f7d038;
-  --link-hover: #ffec7a;
-  --link-active: #d8b728;
-
-  /* TEXT AREA (fundo azul petróleo claro translúcido) */
-  --text-area-bg: rgba(5,95,106,0.25);
-  --text-area-border: rgba(255,255,255,0.08);
-
-  /* IMG BOX – inspirado no tom ciano/azul da arte */
-  --imgbox-bg: linear-gradient(180deg, #37d5d3 0%, #055f6a 100%);
-  --imgbox-overlay: rgba(0,0,0,0.08);
-
-  --card-shadow: 0 6px 18px rgba(0,0,0,0.25);
-
   --gap-desktop: 40px;
   --gap-tablet: 28px;
   --gap-mobile: 14px;
-
-  --pill-min-height: 44px;
+  --pill-min-height: 46px;
   --font-base: 16px;
-
-  --fast: .12s;
-  --mid: .18s;
 }
 
 /* Reset / base */
@@ -55,9 +31,13 @@ html, body{
 body{
   margin:0;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
-  background:var(--bg);
+  background-color: var(--bg-base);
+  background-image:
+    repeating-conic-gradient(from 0deg, rgba(255,255,255,0.025) 0deg 90deg, transparent 90deg 180deg),
+    linear-gradient(180deg, var(--bg-base) 0%, var(--bg-deep) 100%);
+  background-size: 14px 14px, 100% 100%;
   color:var(--accent);
-  line-height:1.35;
+  line-height:1.4;
   font-size:var(--font-base);
   display:flex;
   flex-direction:column;
@@ -65,22 +45,28 @@ body{
   -webkit-tap-highlight-color: transparent;
   cursor: url("./imagens/pontinhacredito.cur"), auto;
 }
+body::after{
+  content:"";
+  position:fixed; inset:0; pointer-events:none; z-index:0;
+  background: repeating-linear-gradient(0deg, rgba(0,0,0,0.1), rgba(0,0,0,0.1) 1px, transparent 1px, transparent 2px);
+  opacity: 0.5;
+}
 
 /* Main wrapper */
 .wrap{
+  position:relative; z-index:1;
   width:100%;
   max-width:var(--max-w);
-  padding:30px 16px;
+  padding:40px 18px;
   display:flex;
-  gap:var(--gap-desktop);
+  gap: var(--gap-desktop);
   align-items:center;
   justify-content:center;
-  flex:1;
-  margin:0 auto;
+  flex:1; margin:0 auto;
 }
 .wrap > *{ min-width:0; }
 
-/* Left Image */
+/* Left Image Container */
 .portrait{
   flex:0 0 360px;
   display:flex;
@@ -88,74 +74,97 @@ body{
   justify-content:center;
 }
 
+/* Moldura integrada ao fundo */
 .imgbox{
   width:320px;
   height:320px;
-  border-radius:16px;
+  border-radius:4px;
   overflow:hidden;
   display:flex;
   align-items:center;
   justify-content:center;
-  box-shadow:var(--card-shadow);
-  background:var(--imgbox-bg);
+  background: rgba(5, 95, 106, 0.14);
+  backdrop-filter: blur(4px);
   position:relative;
-  transition: transform var(--mid), box-shadow var(--mid);
-  border:2px solid rgba(255,255,255,0.05);
+  padding: 16px;
+  box-shadow: 10px 10px 0 rgba(0, 59, 70, 0.75), var(--card-shadow);
+  border: 2px solid var(--cyan-neon);
+  transition: transform .3s cubic-bezier(0.23, 1, 0.32, 1), box-shadow .3s ease;
 }
 
-.imgbox::after{
+/* Borda pontilhada interna */
+.imgbox::before{
   content:"";
   position:absolute;
-  inset:0;
-  background:var(--imgbox-overlay);
+  inset: 6px;
+  border: 1.5px dashed var(--link);
+  opacity: 0.75;
+  pointer-events: none;
 }
 
-.img-desktop{
+.img-desktop, .img-mobile{
   width:100%;
   height:100%;
-  object-fit:cover;
+  object-fit:contain;
+  border-radius:2px;
+  filter: drop-shadow(0 8px 16px rgba(0,0,0,0.65));
 }
 
-.img-mobile{
-  display:none;
-}
-
-/* Hover */
+/* Hover no retrato */
 .imgbox:hover{
-  transform: translateY(-6px);
-  box-shadow: 0 14px 30px rgba(0,0,0,0.35);
+  transform: translate(4px, 4px) rotate(-1deg);
+  box-shadow: 5px 5px 0 var(--link), var(--card-shadow);
 }
-.imgbox:active{
-  transform: translateY(-2px) scale(.995);
-}
+
+.img-desktop{ display:block; }
+.img-mobile{ display:none; }
 
 /* Right content */
 .content{
   flex:1;
   display:flex;
   flex-direction:column;
-  gap:18px;
+  gap:22px;
   justify-content:center;
 }
 
-.title{ display:flex; flex-direction:column; gap:6px; }
+/* Título com marcador */
+.title{
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  position:relative;
+}
+.title::before{
+  content:"//";
+  position:absolute; left: -25px; top: -2px;
+  font-family: "Special Elite", monospace;
+  color: var(--link);
+  font-size: 32px;
+  line-height: 1;
+}
 
 .name{
-  font-size:34px;
+  font-family: "Michroma", sans-serif;
+  font-size:42px;
   font-weight:700;
-  color:var(--accent);
+  letter-spacing: 3px;
+  color: #fff;
+  text-shadow: 3px 3px 0 rgba(55,213,211,0.3);
 }
 
 .meta{
-  color:var(--muted);
-  font-size:13px;
+  color: var(--muted);
+  font-size: 13px;
+  letter-spacing: 0.8px;
+  font-family: 'Courier New', monospace;
 }
 
-/* Buttons (pills) */
+/* Buttons (pills) - Estilo Dossiê */
 .pills{
   display:grid;
   grid-template-columns:repeat(2, 1fr);
-  gap:12px 18px;
+  gap:14px 16px;
   width:100%;
 }
 
@@ -164,105 +173,169 @@ body{
   align-items:center;
   justify-content:center;
   padding:12px 18px;
-  min-height:var(--pill-min-height);
-  border-radius:999px;
+  min-height: var(--pill-min-height);
+  border-radius: 2px;
   text-decoration:none;
-  background:var(--pill-bg);
-  border:2px solid var(--pill-border);
-  font-weight:600;
-  color:var(--accent);
-  box-shadow:var(--card-shadow);
-  transition: var(--fast);
+  background: var(--bg-deep);
+  border: 2px solid var(--cyan-neon);
+  font-family: "Michroma", sans-serif;
+  font-weight: 400;
+  font-size: 13px;
+  letter-spacing: 1px;
+  color: var(--cyan-neon);
+  box-shadow: 5px 5px 0 var(--link);
+  transition: transform .15s ease, background .2s ease, box-shadow .2s ease;
   cursor:pointer;
+  position: relative;
+}
+.pill::after{
+  content:"_";
+  opacity:0; transition: opacity .2s;
 }
 
 .pill:hover{
-  transform:translateY(-4px);
-  background:var(--pill-hover);
+  transform:translate(2px, 2px);
+  background: var(--cyan-neon);
+  color: var(--bg-deep);
+  border-color: var(--cyan-neon);
+  box-shadow: 2px 2px 0 var(--link);
 }
+.pill:hover::after{ opacity: 1; }
 .pill:active{
-  transform:translateY(-1px) scale(.995);
-  background:var(--pill-active);
+  transform:translate(5px, 5px);
+  box-shadow: 0px 0px 0 var(--link);
 }
 
-/* TEXT AREA */
+/* TEXT AREA - Estilo Nota/Ficha */
 .text-area{
-  border:2px solid var(--text-area-border);
   font-family: "Kalam", cursive;
   text-align: justify;
-  background:var(--text-area-bg);
-  padding:18px;
-  border-radius:10px;
-  font-size:15px;
-  line-height:1.45;
-  color:var(--accent);
+  background: rgba(5,95,106,0.15);
+  padding: 20px 24px;
+  border-radius: 2px;
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--accent);
+  border: 1px solid rgba(247,208,56,0.3);
+  position: relative;
+  box-shadow: inset 0 0 30px rgba(0,0,0,0.2);
 }
+.text-area::before{
+  content: "“";
+  position: absolute; top: -10px; left: -10px;
+  font-size: 40px; color: var(--link);
+  opacity: 0.5;
+}
+.text-area::after{
+  content: "”";
+  position: absolute; bottom: -20px; right: -10px;
+  font-size: 40px; color: var(--link);
+  opacity: 0.5;
+}
+.text-area p{ margin:0; }
 
-.text-area:focus-within{
-  transform: translateY(-4px);
+/* BACK BUTTON - Estilo Etiqueta */
+.back-button{
+  align-self:flex-start;
+  padding: 6px 12px;
+  border-radius: 2px;
+  background: rgba(247,208,56,0.12);
+  border: 1px solid var(--link);
+  font-family: 'Courier New', monospace;
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+.back-button:hover{
+  background: var(--link);
+  color: var(--bg-base);
+  transform: translate(1px, 1px);
 }
 
 /* Footer */
 .footer{
+  position:relative; z-index:1;
   width:100%;
   text-align:center;
-  padding:16px 0;
-  font-size:14px;
-  color:var(--muted);
+  padding:20px 12px;
+  font-size:12px;
+  color: var(--muted);
+  font-family: 'Courier New', monospace;
+  letter-spacing: 0.5px;
+  border-top: 1px solid rgba(255,255,255,0.05);
 }
 
-/* LINKS */
+/* LINKS GERAIS (fora dos botões) */
 a{
-  color:var(--link);
+  color: var(--link);
   text-decoration:none;
-  transition: color var(--fast) ease, transform var(--fast) ease;
+  transition: all .1s ease;
 }
-
-a:hover,
-a:focus{
-  color:var(--link-hover);
-  transform: translateY(-2px);
+a:hover{
+  color: var(--link-hover);
   cursor: url("./imagens/cursorCREDITO02.png"), auto;
 }
-
 a:active{
-  color:var(--link-active);
+  color: var(--link-active);
   transform: scale(.97);
-  opacity:.9;
 }
 
 /* ================= Responsividade ================= */
 
-@media (max-width: 620px){
+@media (max-width: 680px){
 
   .wrap{
     flex-direction:column;
-    gap:18px;
+    gap: 30px;
+    padding: 30px 16px;
   }
 
   .portrait{ order:-1; }
 
-  .img-desktop{ display:none; }
-  .img-mobile{
-    display:block;
-    width:100%;
-    max-width:420px;
+  .imgbox{
+    width:280px;
+    height:280px;
+    padding: 12px;
+  }
+  .imgbox::before{
+    inset: 5px;
   }
 
   .content{
     align-items:center;
     text-align:center;
+    gap: 18px;
+  }
+
+  .title::before{
+    position: static;
+    display: block;
+    margin-bottom: -5px;
+  }
+
+  .name{
+    font-size:32px;
+    letter-spacing: 2px;
   }
 
   .pills{
-    grid-template-columns:repeat(2, 1fr);
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
   }
-}
-
-@media (max-width: 360px){
   .pill{
-    padding:10px 8px;
-    font-size:12px;
+    font-size: 11px;
+    min-height: 40px;
+    padding: 8px;
+    letter-spacing: 0.5px;
+    box-shadow: 3px 3px 0 var(--link);
   }
-}
 
+  .text-area{
+    font-size: 15px;
+    padding: 16px;
+  }
+  .text-area::before, .text-area::after{ font-size: 32px; }
+
+  .back-button{ align-self:center; }
+}
