@@ -1,3 +1,4 @@
+
 @charset "UTF-8";
 
 /* ===== RESET ===== */
@@ -195,15 +196,24 @@ footer {
         width: 180px;
     }
 
-    /* ===== OCULTAR BARRA DE ROLAGEM VERTICAL APENAS NO MOBILE ===== */
+    /* ===== OCULTAR BARRA DE ROLAGEM NO MOBILE ===== */
+
+    html,
     body {
-        overflow-y: scroll; /* mantém a rolagem */
-        scrollbar-width: none; /* Firefox */
-        -ms-overflow-style: none; /* IE e Edge antigos */
+        scrollbar-width: none !important;
+        -ms-overflow-style: none !important;
     }
 
+    html::-webkit-scrollbar,
     body::-webkit-scrollbar {
-        display: none; /* Chrome/Safari */
+        display: none !important;
+        width: 0 !important;
+        height: 0 !important;
+    }
+
+    body {
+        overflow-x: hidden;
+        overflow-y: auto;
     }
 }
 
