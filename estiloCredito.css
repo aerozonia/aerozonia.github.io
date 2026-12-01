@@ -285,8 +285,9 @@ a:active{
 
 @media (max-width: 680px){
 
-  /* Oculta a barra de rolagem no mobile mantendo a rolagem ativa */
   html, body {
+    height: 100%;
+    overflow: hidden;
     scrollbar-width: none;
     -ms-overflow-style: none;
   }
@@ -294,12 +295,25 @@ a:active{
   html::-webkit-scrollbar,
   body::-webkit-scrollbar {
     display: none;
+    width: 0;
+    height: 0;
   }
 
   .wrap{
     flex-direction:column;
     gap: 30px;
     padding: 30px 16px;
+    height: 100vh;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .wrap::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
   }
 
   .portrait{ order:-1; }
