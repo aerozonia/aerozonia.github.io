@@ -24,7 +24,9 @@
 }
 
 /* Reset / base */
-*{ box-sizing: border-box; }
+*{
+  box-sizing: border-box;
+}
 
 html, body{
   height:100%;
@@ -51,14 +53,18 @@ body{
 
 body::after{
   content:"";
-  position:fixed; inset:0; pointer-events:none; z-index:0;
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:0;
   background: repeating-linear-gradient(0deg, rgba(0,0,0,0.1), rgba(0,0,0,0.1) 1px, transparent 1px, transparent 2px);
   opacity: 0.5;
 }
 
 /* Main wrapper */
 .wrap{
-  position:relative; z-index:1;
+  position:relative;
+  z-index:1;
   width:100%;
   max-width:var(--max-w);
   padding:40px 18px;
@@ -66,10 +72,13 @@ body::after{
   gap: var(--gap-desktop);
   align-items:center;
   justify-content:center;
-  flex:1; margin:0 auto;
+  flex:1;
+  margin:0 auto;
 }
 
-.wrap > *{ min-width:0; }
+.wrap > *{
+  min-width:0;
+}
 
 /* Left Image Container */
 .portrait{
@@ -143,7 +152,9 @@ body::after{
 
 .title::before{
   content:"//";
-  position:absolute; left: -25px; top: -2px;
+  position:absolute;
+  left: -25px;
+  top: -2px;
   font-family: "Special Elite", monospace;
   color: var(--link);
   font-size: 32px;
@@ -209,7 +220,9 @@ body::after{
   box-shadow: 2px 2px 0 var(--link);
 }
 
-.pill:hover::after{ opacity: 1; }
+.pill:hover::after{
+  opacity: 1;
+}
 
 .pill:active{
   transform:translate(5px, 5px);
@@ -233,19 +246,27 @@ body::after{
 
 .text-area::before{
   content: "“";
-  position: absolute; top: -10px; left: -10px;
-  font-size: 40px; color: var(--link);
+  position: absolute;
+  top: -10px;
+  left: -10px;
+  font-size: 40px;
+  color: var(--link);
   opacity: 0.5;
 }
 
 .text-area::after{
   content: "”";
-  position: absolute; bottom: -20px; right: -10px;
-  font-size: 40px; color: var(--link);
+  position: absolute;
+  bottom: -20px;
+  right: -10px;
+  font-size: 40px;
+  color: var(--link);
   opacity: 0.5;
 }
 
-.text-area p{ margin:0; }
+.text-area p{
+  margin:0;
+}
 
 /* BACK BUTTON - Estilo Etiqueta */
 .back-button{
@@ -269,7 +290,8 @@ body::after{
 
 /* Footer */
 .footer{
-  position:relative; z-index:1;
+  position:relative;
+  z-index:1;
   width:100%;
   text-align:center;
   padding:20px 12px;
@@ -301,91 +323,122 @@ a:active{
 
 @media (max-width: 680px){
 
-  .wrap{
-    flex-direction:column;
-    gap: 30px;
-    padding: 30px 16px 100px;
+  /* Configuração geral mobile */
+  html{
+    height: auto;
+    min-height: 100%;
+    overflow-x: hidden;
+    overflow-y: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
   }
 
-  .portrait{ order:-1; }
+  body{
+    height: auto;
+    min-height: 100vh;
+    min-height: 100dvh;
+    overflow-x: hidden;
+    overflow-y: visible;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  /* Ocultar barra visual sem desativar a rolagem */
+  html::-webkit-scrollbar,
+  body::-webkit-scrollbar{
+    display: none;
+    width: 0;
+    height: 0;
+  }
+
+  /* Conteúdo principal */
+  .wrap{
+    width:100%;
+    flex: 1 0 auto;
+    flex-direction:column;
+    gap:30px;
+    padding:30px 16px;
+    margin:0 auto;
+  }
+
+  /* Corrige a altura reservada da imagem no layout vertical */
+  .portrait{
+    order:-1;
+    flex:0 0 auto;
+    width:100%;
+  }
 
   .imgbox{
     width:280px;
     height:280px;
-    padding: 12px;
+    padding:12px;
   }
 
   .imgbox::before{
-    inset: 5px;
+    inset:5px;
   }
 
   .content{
+    width:100%;
+    flex:0 0 auto;
     align-items:center;
     text-align:center;
-    gap: 18px;
+    gap:18px;
   }
 
   .title::before{
-    position: static;
-    display: block;
-    margin-bottom: -5px;
+    position:static;
+    display:block;
+    margin-bottom:-5px;
   }
 
   .name{
     font-size:32px;
-    letter-spacing: 2px;
+    letter-spacing:2px;
   }
 
   .pills{
-    grid-template-columns: repeat(2, 1fr);
-    gap: 12px;
+    grid-template-columns:repeat(2, 1fr);
+    gap:12px;
   }
 
   .pill{
-    font-size: 11px;
-    min-height: 40px;
-    padding: 8px;
-    letter-spacing: 0.5px;
-    box-shadow: 3px 3px 0 var(--link);
+    font-size:11px;
+    min-height:40px;
+    padding:8px;
+    letter-spacing:0.5px;
+    box-shadow:3px 3px 0 var(--link);
   }
 
   .text-area{
-    font-size: 15px;
-    padding: 16px;
+    font-size:15px;
+    padding:16px;
   }
 
   .text-area::before,
   .text-area::after{
-    font-size: 32px;
+    font-size:32px;
   }
 
-  .back-button{ align-self:center; }
-
-  /* Ocultar barra de rolagem no mobile */
-  html,
-  body{
-    scrollbar-width: none !important;
-    -ms-overflow-style: none !important;
+  .back-button{
+    align-self:center;
   }
 
-  html::-webkit-scrollbar,
-  body::-webkit-scrollbar{
-    display:none !important;
-    width:0 !important;
-    height:0 !important;
-  }
-
-  /* Rodapé fixo e transparente no mobile */
+  /* Rodapé no final da página */
   .footer{
-    position:fixed;
-    bottom:0;
-    left:0;
+    position:relative;
+    left:auto;
+    bottom:auto;
+    flex:0 0 auto;
     width:100%;
-    z-index:10;
+    margin-top:auto;
+    padding:20px 12px;
     background:transparent;
-    padding:12px;
-    border-top:1px solid rgba(255,255,255,0.05);
-    pointer-events:none;
+    z-index:1;
+    pointer-events:auto;
   }
 
   .footer p{
