@@ -109,22 +109,6 @@ div.gallery-item img {
     transition: transform 0.35s ease;
 }
 
-div.gallery-item div.desc {
-    position: absolute;
-    right: 10px;
-    bottom: 10px;
-    padding: 4px 10px;
-    border-radius: 8px;
-    background-color: rgba(9, 9, 54, 0.85);
-    border: 1px solid aqua;
-    color: aqua;
-    font-family: 'Courier New', Courier, monospace;
-    font-size: 13px;
-    font-weight: bold;
-    opacity: 0.9;
-    transition: opacity 0.25s ease, transform 0.25s ease, background-color 0.25s ease, color 0.25s ease;
-}
-
 .gallery-item:hover {
     border-color: white;
     transform: translateY(-4px) scale(1.02);
@@ -133,11 +117,6 @@ div.gallery-item div.desc {
 
 .gallery-item:hover img {
     transform: scale(1.06);
-}
-
-.gallery-item:hover div.desc {
-    background-color: aqua;
-    color: rgb(9, 9, 54);
 }
 
 /* MEDIA QUERIES GALERIA */
@@ -297,14 +276,20 @@ footer {
 
 /* ESCONDER SCROLLBAR NO MOBILE SEM PERDER ROLAGEM */
 @media only screen and (max-width: 768px) {
-    html::-webkit-scrollbar {
-        width: 0px;
-        background: transparent;
+    html,
+    body,
+    * {
+        scrollbar-width: none !important;
+        -ms-overflow-style: none !important;
     }
 
-    html {
-        scrollbar-width: none;
-        -ms-overflow-style: none;
+    html::-webkit-scrollbar,
+    body::-webkit-scrollbar,
+    *::-webkit-scrollbar {
+        display: none !important;
+        width: 0 !important;
+        height: 0 !important;
+        background: transparent !important;
     }
 
     .nav-btn {
