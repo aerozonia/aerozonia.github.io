@@ -1,6 +1,8 @@
 
 @charset "UTF-8";
 
+/* ===== VARIÁVEIS ===== */
+
 :root{
     --bg-base:#050505;
     --bg-deep:#003b46;
@@ -242,7 +244,7 @@ body::after{
     box-shadow:0 0 0 var(--link);
 }
 
-/* ===== TEXTO ===== */
+/* ===== ÁREA DE TEXTO ===== */
 
 .text-area{
     font-family:"Kalam",cursive;
@@ -282,7 +284,7 @@ body::after{
     margin:0;
 }
 
-/* ===== VOLTAR ===== */
+/* ===== BOTÃO VOLTAR ===== */
 
 .back-button{
     align-self:flex-start;
@@ -338,45 +340,55 @@ a:active{
 
 /* ==================================================
    MOBILE — SAMSUNG GALAXY S10e
+   Viewport de referência: aproximadamente 360px
    ================================================== */
 
 @media(max-width:680px){
 
-    /* Rolagem natural e barra invisível */
+    /* ===== ROLAGEM E BARRA ===== */
 
-    html,
-    body{
-        height:auto;
-        min-height:100%;
-        overflow-x:hidden;
-        overflow-y:auto;
-        scrollbar-width:none;
-        -ms-overflow-style:none;
-    }
-
-    html::-webkit-scrollbar,
-    body::-webkit-scrollbar{
-        display:none;
-        width:0;
-        height:0;
+    html{
+        height:auto !important;
+        min-height:100% !important;
+        overflow-x:hidden !important;
+        overflow-y:auto !important;
+        scrollbar-width:none !important;
+        -ms-overflow-style:none !important;
     }
 
     body{
+        width:100%;
+        height:auto !important;
         min-height:100vh;
         min-height:100dvh;
+        overflow-x:hidden !important;
+        overflow-y:visible !important;
+        scrollbar-width:none !important;
+        -ms-overflow-style:none !important;
+
         display:flex;
         flex-direction:column;
         align-items:center;
     }
 
-    /* Container */
+    /* Ocultar barras WebKit */
+    html::-webkit-scrollbar,
+    body::-webkit-scrollbar,
+    *::-webkit-scrollbar{
+        display:none !important;
+        width:0 !important;
+        height:0 !important;
+        background:transparent !important;
+    }
+
+    /* ===== CONTAINER ===== */
 
     .wrap{
         width:100%;
         max-width:100%;
         flex:1 0 auto;
         min-height:0;
-        overflow:visible;
+        overflow:visible !important;
 
         flex-direction:column;
         gap:30px;
@@ -386,7 +398,11 @@ a:active{
         margin:0;
     }
 
-    /* Imagem */
+    .wrap>*{
+        min-width:0;
+    }
+
+    /* ===== IMAGEM ===== */
 
     .portrait{
         order:-1;
@@ -403,7 +419,7 @@ a:active{
         inset:5px;
     }
 
-    /* Conteúdo */
+    /* ===== CONTEÚDO ===== */
 
     .content{
         width:100%;
@@ -424,7 +440,7 @@ a:active{
         letter-spacing:2px;
     }
 
-    /* Botões */
+    /* ===== BOTÕES ===== */
 
     .pills{
         grid-template-columns:repeat(2,1fr);
@@ -439,7 +455,7 @@ a:active{
         box-shadow:3px 3px 0 var(--link);
     }
 
-    /* Texto */
+    /* ===== TEXTO ===== */
 
     .text-area{
         font-size:15px;
@@ -451,13 +467,13 @@ a:active{
         font-size:32px;
     }
 
-    /* Voltar */
+    /* ===== VOLTAR ===== */
 
     .back-button{
         align-self:center;
     }
 
-    /* Rodapé: somente no final da página */
+    /* ===== RODAPÉ ===== */
 
     .footer{
         position:relative;
