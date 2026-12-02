@@ -1,0 +1,196 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#050505">
+    <meta name="description" content="Mapa-múndi interativo com estatísticas dos países.">
+
+    <title>aeroworld</title>
+
+    <!-- CONEXÕES EXTERNAS -->
+    <link rel="preconnect" href="https://unpkg.com">
+    <link rel="preconnect" href="https://raw.githubusercontent.com">
+    <link rel="preconnect" href="https://restcountries.com">
+    <link rel="shortcut icon" href="./imagens/favicon.png" type="image/x-icon">
+
+    <!-- LEAFLET CSS -->
+    <link
+        rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    >
+
+    <!-- MEU CSS -->
+    <link rel="stylesheet" href="aeworldestilo.css">
+</head>
+
+<body>
+
+    <div class="top-ticker">
+        <span id="tickerText">
+            Explore os países do mundo — selecione um território para consultar informações.
+        </span>
+    </div>
+
+    <main class="world-shell">
+
+        <!-- PAINEL ESQUERDO -->
+        <section class="left-panel">
+
+            <div class="heading-frame">
+                <h1>aeroworld</h1>
+            </div>
+
+            <div class="description-frame">
+                <p>
+                    Um mapa-mundi que ilumina os países à medida que
+                    psiconautas de todo o mundo encontram o seu caminho.
+                </p>
+            </div>
+
+            <a class="back-link" href="index.html">
+                ← VOLTAR
+            </a>
+
+            <div class="left-art" aria-hidden="true">
+                <div class="orb">
+                    <span>◈</span>
+                </div>
+
+                <div class="art-caption">
+                    ATLAS / 001
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- MAPA-MÚNDI -->
+        <section class="map-stage">
+
+            <div
+                id="map"
+                role="application"
+                aria-label="Mapa-múndi interativo"
+            ></div>
+
+            <div class="map-loading" id="loading">
+                <span class="loader"></span>
+                <span>Carregando mapa-múndi…</span>
+            </div>
+
+            <div class="map-credit">
+                WORLD ATLAS <span>•</span> INTERACTIVE EDITION
+            </div>
+
+        </section>
+
+
+        <!-- PAINEL DIREITO -->
+        <section class="right-panel">
+
+            <div class="spec-box">
+
+                <span>baixa</span>
+                <span>especificação:</span>
+                <strong>DESATIVADO</strong>
+
+                <div class="zoom-controls">
+
+                    <button
+                        id="zoomIn"
+                        type="button"
+                        aria-label="Aproximar"
+                    >+</button>
+
+                    <button
+                        id="zoomOut"
+                        type="button"
+                        aria-label="Afastar"
+                    >−</button>
+
+                </div>
+            </div>
+
+
+            <!-- INFORMAÇÕES DOS PAÍSES -->
+            <div class="info-frame" id="infoPanel">
+
+                <div class="info-pointer"></div>
+
+                <p class="info-hint" id="infoHint">
+                    Passe o cursor ou toque em um país para consultar suas informações.
+                </p>
+
+                <div class="country-info" id="countryInfo" hidden>
+
+                    <div class="country-title-row">
+
+                        <img id="countryFlag" alt="" hidden>
+
+                        <div>
+                            <span class="eyebrow" id="countryRegion">
+                                PAÍS / REGIÃO
+                            </span>
+
+                            <h2 id="countryName">País</h2>
+                        </div>
+
+                    </div>
+
+                    <dl class="stats-grid">
+
+                        <div>
+                            <dt>Capital</dt>
+                            <dd id="countryCapital">—</dd>
+                        </div>
+
+                        <div>
+                            <dt>População</dt>
+                            <dd id="countryPopulation">—</dd>
+                        </div>
+
+                        <div>
+                            <dt>Área</dt>
+                            <dd id="countryArea">—</dd>
+                        </div>
+
+                        <div>
+                            <dt>Sub-região</dt>
+                            <dd id="countrySubregion">—</dd>
+                        </div>
+
+                    </dl>
+
+                    <p class="country-extra" id="countryExtra"></p>
+
+                </div>
+
+            </div>
+
+
+            <!-- ILUSTRAÇÃO DIREITA -->
+            <div class="right-art" aria-hidden="true">
+
+                <div class="case">
+                    <span class="case-star">✳</span>
+                    <span class="case-label">FIELD NOTES</span>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- BIBLIOTECA LEAFLET -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <!-- NOSSO JAVASCRIPT -->
+    <script src="./world.js"></script>
+
+</body>
+</html>
