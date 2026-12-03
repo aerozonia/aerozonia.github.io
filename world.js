@@ -1,7 +1,7 @@
 
 /* =========================================
    AEROLAB — WORLD MAP
-   Arquivo: mundoun.js
+   Arquivo: world.js
 ========================================= */
 
 /* ===== FONTES DE DADOS ===== */
@@ -11,6 +11,10 @@ const GEOJSON_URL =
 
 const COUNTRIES_URL =
     "https://raw.githubusercontent.com/mledoze/countries/master/countries.json";
+
+// Fonte independente para população (Banco Mundial).
+const POPULATION_URL =
+    "https://proxy.cors.dev/https://api.worldbank.org/v2/country/all/indicator/SP.POP.TOTL?format=json&mrnev=1&per_page=20000";
 
 
 /* ===== ELEMENTOS HTML ===== */
@@ -38,6 +42,8 @@ const zoomOutButton = document.getElementById("zoomOut");
 
 let countriesLayer = null;
 let countriesData = [];
+let populationData = new Map();
+
 let selectedLayer = null;
 let selectedProperties = null;
 
@@ -138,10 +144,24 @@ function codeFrom(properties) {
     ).toUpperCase();
 }
 
+
+// Código ISO de três letras para consultar a população.
+
+function code3From(properties) {
+    return (
+        properties["ISO3166-1-Alpha-3"] ||
+        properties.ISO_A3 ||
+        properties.iso_a3 ||
+        ""
+    ).toUpperCase();
+}
+
+
 function findCountry(properties) {
     const code = codeFrom(properties);
 
     // Procura pelo código ISO de duas letras.
+
     let result = countriesData.find(country =>
         country.cca2?.toUpperCase() === code
     );
@@ -151,6 +171,7 @@ function findCountry(properties) {
     }
 
     // Procura pelo nome caso o código não corresponda.
+
     const geoName = normalizeName(nameFrom(properties));
 
     result = countriesData.find(country =>
@@ -162,9 +183,32 @@ function findCountry(properties) {
 }
 
 
+/* ===== BUSCAR POPULAÇÃO ===== */
+
+function findPopulation(properties, country) {
+
+    // Primeiro utiliza o código ISO de três letras do mapa.
+
+    let code3 = code3From(properties);
+
+    // Se não encontrar, utiliza o código da base original.
+
+    if (!code3 || code3 === "-99") {
+        code3 = country?.cca3?.toUpperCase() || "";
+    }
+
+    if (!code3) {
+        return null;
+    }
+
+    return populationData.get(code3) ?? null;
+}
+
+
 /* ===== EXIBIR INFORMAÇÕES ===== */
 
 function showCountry(properties) {
+
     const country = findCountry(properties);
 
     selectedProperties = properties;
@@ -188,10 +232,16 @@ function showCountry(properties) {
             country?.capital?.[0] || "Não disponível";
     }
 
+    // População consultada separadamente no Banco Mundial.
+
     if (countryPopulation) {
-        countryPopulation.textContent = country
-            ? formatNumber(country.population)
-            : "Não disponível";
+
+        const population = findPopulation(properties, country);
+
+        countryPopulation.textContent =
+            population !== null
+                ? formatNumber(population)
+                : "Não disponível";
     }
 
     if (countryRegion) {
@@ -216,15 +266,22 @@ function showCountry(properties) {
     }
 
     // Bandeira: imagem hospedada no FlagCDN.
+
     if (countryFlag) {
+
         if (country?.cca2) {
+
             countryFlag.src =
                 `https://flagcdn.com/w80/${country.cca2.toLowerCase()}.png`;
 
             countryFlag.alt = `Bandeira de ${name}`;
+
             countryFlag.hidden = false;
+
         } else {
+
             countryFlag.removeAttribute("src");
+
             countryFlag.hidden = true;
         }
     }
@@ -234,6 +291,7 @@ function showCountry(properties) {
 /* ===== LIMPAR PAINEL ===== */
 
 function resetCountryInfo() {
+
     if (infoHint) {
         infoHint.hidden = false;
     }
@@ -249,29 +307,35 @@ function resetCountryInfo() {
 /* ===== INTERAÇÃO COM O MAPA ===== */
 
 function onEachCountry(feature, layer) {
+
     const properties = feature.properties || {};
 
     layer.on("mouseover", function () {
+
         if (!isDesktopPointer.matches) {
             return;
         }
 
         layer.setStyle(highlightStyle());
+
         layer.bringToFront();
 
         showCountry(properties);
     });
 
     layer.on("mouseout", function () {
+
         if (!isDesktopPointer.matches) {
             return;
         }
 
         countriesLayer.resetStyle(layer);
+
         resetCountryInfo();
     });
 
     layer.on("click", function () {
+
         if (selectedLayer && selectedLayer !== layer) {
             countriesLayer.resetStyle(selectedLayer);
         }
@@ -279,6 +343,7 @@ function onEachCountry(feature, layer) {
         selectedLayer = layer;
 
         layer.setStyle(highlightStyle());
+
         layer.bringToFront();
 
         showCountry(properties);
@@ -289,6 +354,7 @@ function onEachCountry(feature, layer) {
 /* ===== ENQUADRAR O MAPA ===== */
 
 function fitWorld() {
+
     if (!countriesLayer) {
         return;
     }
@@ -299,19 +365,28 @@ function fitWorld() {
     let maxZoom;
 
     if (width <= 640) {
+
         padding = [12, 12];
+
         maxZoom = 1.45;
+
     } else if (width <= 900) {
+
         padding = [205, 35];
+
         maxZoom = 1.5;
+
     } else {
+
         padding = [310, 45];
+
         maxZoom = 1.65;
     }
 
     const bounds = countriesLayer.getBounds();
 
     if (bounds.isValid()) {
+
         map.fitBounds(bounds, {
             padding: padding,
             maxZoom: maxZoom,
@@ -324,7 +399,9 @@ function fitWorld() {
 /* ===== CARREGAR DADOS DOS PAÍSES ===== */
 
 async function loadStatistics() {
+
     try {
+
         console.log("Carregando base de países...");
 
         const response = await fetch(COUNTRIES_URL);
@@ -338,7 +415,9 @@ async function loadStatistics() {
         const data = await response.json();
 
         if (!Array.isArray(data)) {
-            throw new Error("A base de países retornou um formato inválido.");
+            throw new Error(
+                "A base de países retornou um formato inválido."
+            );
         }
 
         countriesData = data;
@@ -347,14 +426,72 @@ async function loadStatistics() {
             `Base carregada: ${countriesData.length} registros.`
         );
 
-        // Atualiza o painel se um país já estiver selecionado.
+        // Atualiza o painel caso um país já esteja selecionado.
+
         if (selectedProperties) {
             showCountry(selectedProperties);
         }
 
     } catch (error) {
+
         console.error("Erro ao carregar os dados:", error);
+
         countriesData = [];
+    }
+}
+
+
+/* ===== CARREGAR POPULAÇÃO ===== */
+
+async function loadPopulation() {
+
+    try {
+
+        console.log("Carregando dados populacionais...");
+
+        const response = await fetch(POPULATION_URL);
+
+        if (!response.ok) {
+            throw new Error(
+                `Erro HTTP ${response.status} ao carregar a população.`
+            );
+        }
+
+        const result = await response.json();
+
+        if (!Array.isArray(result) || !Array.isArray(result[1])) {
+            throw new Error(
+                "Formato inválido na resposta do Banco Mundial."
+            );
+        }
+
+        populationData.clear();
+
+        result[1].forEach(item => {
+
+            const code = item.countryiso3code?.toUpperCase();
+
+            if (code && item.value !== null && item.value !== undefined) {
+
+                populationData.set(code, item.value);
+            }
+        });
+
+        console.log(
+            `População carregada: ${populationData.size} registros.`
+        );
+
+        // Atualiza as informações do país selecionado.
+
+        if (selectedProperties) {
+            showCountry(selectedProperties);
+        }
+
+    } catch (error) {
+
+        console.error("Erro ao carregar população:", error);
+
+        populationData.clear();
     }
 }
 
@@ -362,7 +499,9 @@ async function loadStatistics() {
 /* ===== CARREGAR MAPA ===== */
 
 async function loadMap() {
+
     try {
+
         console.log("Carregando mapa...");
 
         const response = await fetch(GEOJSON_URL);
@@ -376,8 +515,11 @@ async function loadMap() {
         const geojson = await response.json();
 
         countriesLayer = L.geoJSON(geojson, {
+
             style: countryStyle,
+
             onEachFeature: onEachCountry
+
         }).addTo(map);
 
         fitWorld();
@@ -391,6 +533,7 @@ async function loadMap() {
         console.log("Mapa carregado com sucesso.");
 
     } catch (error) {
+
         console.error("Erro ao carregar o mapa:", error);
 
         if (loadingElement) {
@@ -404,12 +547,14 @@ async function loadMap() {
 /* ===== BOTÕES DE ZOOM ===== */
 
 if (zoomInButton) {
+
     zoomInButton.addEventListener("click", function () {
         map.zoomIn();
     });
 }
 
 if (zoomOutButton) {
+
     zoomOutButton.addEventListener("click", function () {
         map.zoomOut();
     });
@@ -421,11 +566,15 @@ if (zoomOutButton) {
 let resizeTimeout;
 
 window.addEventListener("resize", function () {
+
     clearTimeout(resizeTimeout);
 
     resizeTimeout = setTimeout(function () {
+
         map.invalidateSize();
+
         fitWorld();
+
     }, 200);
 });
 
@@ -433,4 +582,7 @@ window.addEventListener("resize", function () {
 /* ===== INICIALIZAÇÃO ===== */
 
 loadMap();
+
 loadStatistics();
+
+loadPopulation();
