@@ -22,5 +22,50 @@
   {
     "src": "./imagens/07.png",
     "alt": "PROJETO 01 - H&M"
+  },
+  {
+    "src": "./imgGaleria/2silhuetasColorsAssi.jpg",
+    "alt": "ae mascotes human ver."
+  },
+  {
+    "src": "./imgGaleria/03Assinado.png",
+    "alt": "4RKANIA"
+  },
+  {
+    "src": "./imgGaleria/04AssG.png",
+    "alt": "CIPH3R"
+  },
+  {
+    "src": "./imgGaleria/55Fundo.jpg",
+    "alt": "Alien x Human"
+  },
+  {
+    "src": "./imgGaleria/83SiennaAssGran.jpg",
+    "alt": "Sienna"
+  },
+  {
+    "src": "./imgGaleria/98Assinado.jpg",
+    "alt": "Fanart winrina error 404"
+  },
+  {
+    "src": "./imgGaleria/A&C.jpg",
+    "alt": "4RKANIA feat. CIPH3R"
+  },
+  {
+    "src": "./imgGaleria/spiderminAssinado.jpg",
+    "alt": "spidermin"
+  },
+  {
+    "src": "./imgGaleria/spideryuAssinado.jpg",
+    "alt": "spideryu"
+  },
+  {
+    "src": "./imgGaleria/WinterLemonadeUniforme03.jpg",
+    "alt": "Winter lemonade ver."
+  },
+  {
+    "src": "./imgGaleria/wintyAssinado.png",
+    "alt": "Fanart Winter DRAMA"
   }
+
 ]
