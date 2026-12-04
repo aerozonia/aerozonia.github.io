@@ -1,65 +1,82 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Creditos</title>
+    <title>Creditos // aerozonia 00:00</title>
     <link rel="stylesheet" href="estiloCredito.css">
-    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Caveat:wght@400..700&family=Changa:wght@200..800&family=Libertinus+Keyboard&family=Michroma&family=Passero+One&family=Passion+One:wght@400;700;900&family=Rampart+One&family=Saira:ital,wght@0,100..900;1,100..900&family=Squada+One&family=Sriracha&display=swap" rel="stylesheet">
-     <link href="https://fonts.googleapis.com/css2?family=Michroma&family=Kalam:wght@300;400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Kalam:wght@300;400;700&family=Libertinus+Keyboard&family=Michroma&family=Special+Elite&display=swap" rel="stylesheet">
     <link rel="shortcut icon" href="./imagens/CREDITOSIMGCENTRAL.png" type="image/x-icon">
 </head>
 <body>
 
-   <main class="wrap" role="main">
+    <main class="wrap" role="main">
+        
+        <!-- JANELA DE TERMINAL / DOSSIÊ -->
+        <article class="sys-window">
+            
+            <!-- BARRA SUPERIOR DO SISTEMA -->
+            <header class="sys-topbar">
+                <div class="sys-status">
+                    <span class="status-dot"></span>
+                    <span class="sys-path">SYS://AEROZONIA/CREDITOS.LOG</span>
+                </div>
+                <a class="back-button" href="index.html" role="button" aria-label="Voltar">[ ← VOLTAR ]</a>
+            </header>
 
-    <!-- IMAGEM LATERAL / HEADER -->
-    <section class="portrait" aria-hidden="false">
-      <div class="imgbox">
-        <!-- versão desktop -->
-        <img src="./imagens/IconCred.png" alt="Cientista versão desktop" class="img-desktop" />
-        <!-- versão mobile (mostrada apenas em telas pequenas) -->
-        <img src="./imagens/IconCred.png" alt="Cientista versão mobile" class="img-mobile" />
-      </div>
-    </section>
+            <!-- CORPO DO DOSSIÊ -->
+            <div class="sys-body">
+                
+                <!-- COLUNA ESQUERDA: CRACHÁ / IMAGEM -->
+                <section class="portrait" aria-hidden="false">
+                    <div class="badge-frame">
+                        <div class="badge-header">
+                            <span>ID_00:00</span>
+                            <span>AUTH: SOLO</span>
+                        </div>
+                        <div class="imgbox">
+                            <img src="./imagens/IconCred.png" alt="Cientista versão desktop" class="img-desktop" />
+                            <img src="./imagens/IconCred.png" alt="Cientista versão mobile" class="img-mobile" />
+                        </div>
+                        <div class="badge-footer">
+                            <span>brasileira → pt-BR</span>
+                        </div>
+                    </div>
+                </section>
 
-    <!-- CONTEÚDO -->
-    <section class="content">
-      <div class="title">
-        <div class="name">CREDITOS</div>
-        <div class="meta">
-          • 00:00 •<br>
-          brasileira → pt-BR | 
-        </div>
-      </div>
+                <!-- COLUNA DIREITA: INFORMAÇÕES E NOTA -->
+                <section class="content">
+                    <div class="title">
+                        <div class="meta">- 00:00 • REGISTRO DE AUTORIA</div>
+                        <h1 class="name">CREDITOS</h1>
+                    </div>
 
+                    <!-- ÁREA DE TEXTO ESTILO ARQUIVO DE NOTAS -->
+                    <div class="text-area">
+                        <div class="note-tag">// NOTA_DO_SISTEMA.TXT</div>
+                        <p>
+                            Os créditos deste site são inteiramente dedicados a mim, somente a mim, por toda a paciência investida, pelos estresses, passamentos de nervoso e crises fortíssimas de ansiedade e indecisões. E é isto!
+                        </p>
+                    </div>
+                </section>
 
-      <!-- AREA DE TEXTO (substitui os dois quadrados) -->
-      <div class="text-area">
-        <p>
-          Os créditos deste site são inteiramente dedicados a mim, somente a mim, por toda a paciência investida, pelos estresses, passamentos de nervoso e crises fortíssimas de ansiedade e indecisões. E é isto!
-        </p>
-      </div>
-      
-      <nav class="pills" aria-label="Links principais">
-        <a class="pill" href="sobremim.html" role="link">SOBRE MIM</a>
-        <a class="pill" href="galeria.html" role="link">GALERIA</a>
-        <a class="pill" href="aeroblog.html" role="link">BLOG</a>
-        <a class="pill" href="https://aerozonia.atabook.org/" role="link">GUESTB.</a>
-      </nav>
+            </div>
 
-      
+            <!-- RODAPÉ INTERNO DE NAVEGAÇÃO (TABS) -->
+            <nav class="pills" aria-label="Links principais">
+                <a class="pill" href="sobremim.html" role="link"><span class="pill-index">01</span> SOBRE MIM</a>
+                <a class="pill" href="galeria.html" role="link"><span class="pill-index">02</span> GALERIA</a>
+                <a class="pill" href="aeroblog.html" role="link"><span class="pill-index">03</span> BLOG</a>
+                <a class="pill" href="https://aerozonia.atabook.org/" role="link"><span class="pill-index">04</span> GUESTB.</a>
+            </nav>
 
-      <!-- BOTÃO VOLTAR -->
-      <a class="back-button" href="index.html" role="button" aria-label="Voltar">← Voltar</a>
+        </article>
 
-    </section>
-  </main>
+    </main>
 
-  <footer class="footer">
-    <p>© aerozonia 00:00 - Todos os direitos reservados</p>
-  </footer>
-   
-    
+    <footer class="footer">
+        <p>© aerozonia 00:00 - Todos os direitos reservados</p>
+    </footer>
+
 </body>
 </html>
