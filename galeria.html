@@ -25,33 +25,7 @@
     </nav>
 
     <!-- GALERIA ÚNICA -->
-    <div class="gallery">
-        <!-- LINHA 1 -->
-        <div class="gallery-item">
-            <img src="./imagens/Winty armamenter 03.jpg" alt="Winter armamenter 01">
-        </div>
-
-        <div class="gallery-item">
-            <img src="./imagens/My annoying demon.jpg" alt="My annoying demon">
-        </div>
-
-        <div class="gallery-item">
-            <img src="./imagens/masterchef.jpg" alt="Masterchef">
-        </div>
-
-        <div class="gallery-item">
-            <img src="./imagens/REVISTA ESBOÇO.jpg" alt="Revista">
-        </div>
-
-        <!-- LINHA 2 -->
-        <div class="gallery-item">
-            <img src="./imagens/FANART SAVAGE WINTER.jpg" alt="Winter savage era">
-        </div>
-
-        <div class="gallery-item">
-            <img src="./imagens/07.png" alt="PROJETO 01 - H&M">
-        </div>
-    </div> <!-- FIM GALERIA -->
+    <div class="gallery" id="gallery"></div> <!-- FIM GALERIA -->
 
     <div class="voltar-inicio">
         <a href="index.html">VOLTAR</a>
@@ -73,17 +47,19 @@
     </div>
 
     <script>
+        const galleryContainer = document.getElementById("gallery");
         const modal = document.getElementById("myModal");
         const modalImg = document.getElementById("imgModal");
         const captionText = document.getElementById("caption");
-        const imgs = Array.from(document.querySelectorAll(".gallery-item img"));
         const closeBtn = document.querySelector(".close");
         const prevBtn = document.getElementById("prevBtn");
         const nextBtn = document.getElementById("nextBtn");
 
+        let imgs = [];
         let currentIndex = 0;
 
         function openModal(index) {
+            if (!imgs.length) return;
             currentIndex = index;
             const img = imgs[currentIndex];
             modal.style.display = "flex";
@@ -99,13 +75,35 @@
         }
 
         function showNext(step) {
+            if (!imgs.length) return;
             currentIndex = (currentIndex + step + imgs.length) % imgs.length;
             openModal(currentIndex);
         }
 
-        imgs.forEach((img, index) => {
-            img.addEventListener("click", () => openModal(index));
-        });
+        fetch("galeria.json")
+            .then(response => {
+                if (!response.ok) throw new Error("Erro ao carregar galeria.json");
+                return response.json();
+            })
+            .then(items => {
+                items.forEach(item => {
+                    const card = document.createElement("div");
+                    card.className = "gallery-item";
+
+                    const img = document.createElement("img");
+                    img.src = item.src;
+                    img.alt = item.alt;
+
+                    card.appendChild(img);
+                    galleryContainer.appendChild(card);
+                });
+
+                imgs = Array.from(document.querySelectorAll(".gallery-item img"));
+                imgs.forEach((img, index) => {
+                    img.addEventListener("click", () => openModal(index));
+                });
+            })
+            .catch(err => console.error(err));
 
         closeBtn.addEventListener("click", closeModal);
         prevBtn.addEventListener("click", (e) => {
@@ -117,14 +115,12 @@
             showNext(1);
         });
 
-        // Fecha ao clicar no fundo escuro fora da imagem/botões
         modal.addEventListener("click", (e) => {
             if (e.target === modal) {
                 closeModal();
             }
         });
 
-        // Atalhos de teclado (Esc, Setas)
         document.addEventListener("keydown", (e) => {
             if (modal.style.display !== "flex") return;
             if (e.key === "Escape") closeModal();
