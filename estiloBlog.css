@@ -18,9 +18,7 @@
 html,body{
   height:100%;margin:0;
   font-family: 'Courier New', monospace;
-  background: var(--bg-deep);
   background-color: var(--bg-deep);
-  background-image: none;
   color: var(--soft-white);
   -webkit-font-smoothing:antialiased;
   -moz-osx-font-smoothing:grayscale;
@@ -28,12 +26,10 @@ html,body{
 }
 body{
   padding:0;
-  background: var(--bg-deep);
   background-color: var(--bg-deep);
-  background-image: none;
 }
 
-/* ==== FUNDO DE TELEMETRIA / CADERNO DE BORDO (#aero-bg) ==== */
+/* ==== FUNDO TECNOLÓGICO / QUADRADINHOS + SUB-GRADE + VÉRTICES (#aero-bg) ==== */
 #aero-bg{
   position: fixed;
   inset: 0;
@@ -42,27 +38,33 @@ body{
   overflow: hidden;
   background-color: var(--bg-deep);
   background-image:
-    linear-gradient(to right, rgba(124, 166, 232, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(181, 148, 245, 0.035) 1px, transparent 1px);
-  background-size: 120px 120px;
+    radial-gradient(ellipse at center, transparent 58%, rgba(4, 3, 12, 0.52) 100%),
+    radial-gradient(circle at 1px 1px, rgba(151, 184, 255, 0.28) 1.25px, transparent 1.35px),
+    linear-gradient(to right, rgba(124, 166, 232, 0.24) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(124, 166, 232, 0.24) 1px, transparent 1px),
+    linear-gradient(to right, rgba(124, 166, 232, 0.14) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(124, 166, 232, 0.14) 1px, transparent 1px);
+  background-repeat: no-repeat, repeat, repeat, repeat, repeat, repeat;
+  background-size: 100% 100%, 36px 36px, 144px 144px, 144px 144px, 36px 36px, 36px 36px;
 }
 
-/* Faixa de varredura desativada para evitar cortes de tonalidade */
 #aero-bg::before{
   content: none;
 }
 
 /* Marcas laterais tipo escala/log */
 #aero-bg::after{
-  content: "—   +   —   —   ×   —   —   +   —";
+  content: "SYS.GRID // 0x4F9A   +   NODE_ACTIVE   —   [ 37.04° N // 122.01° W ]   ×   SYNC_OK";
   position: fixed;
-  top: 16%;
-  right: 4%;
+  top: 10%;
+  right: 2.2%;
   writing-mode: vertical-rl;
   font-family: 'Courier New', monospace;
-  font-size: 11px;
-  letter-spacing: 14px;
-  color: rgba(151, 184, 255, 0.2);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 5px;
+  color: rgba(151, 184, 255, 0.32);
+  text-shadow: 0 0 8px rgba(124, 166, 232, 0.38);
   user-select: none;
 }
 
