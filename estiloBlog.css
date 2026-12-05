@@ -19,6 +19,8 @@ html,body{
   height:100%;margin:0;
   font-family: 'Courier New', monospace;
   background: var(--bg-deep);
+  background-color: var(--bg-deep);
+  background-image: none;
   color: var(--soft-white);
   -webkit-font-smoothing:antialiased;
   -moz-osx-font-smoothing:grayscale;
@@ -26,11 +28,9 @@ html,body{
 }
 body{
   padding:0;
+  background: var(--bg-deep);
   background-color: var(--bg-deep);
-  background-image:
-    linear-gradient(125deg, rgba(124, 166, 232, 0.065) 0%, transparent 40%),
-    linear-gradient(235deg, rgba(181, 148, 245, 0.06) 0%, transparent 45%),
-    radial-gradient(ellipse 70% 45% at 50% 100%, rgba(72, 62, 155, 0.14), transparent 75%);
+  background-image: none;
 }
 
 /* ==== FUNDO DE TELEMETRIA / CADERNO DE BORDO (#aero-bg) ==== */
@@ -40,26 +40,16 @@ body{
   z-index: 0;
   pointer-events: none;
   overflow: hidden;
+  background-color: var(--bg-deep);
   background-image:
-    linear-gradient(to right, rgba(124, 166, 232, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(181, 148, 245, 0.04) 1px, transparent 1px);
+    linear-gradient(to right, rgba(124, 166, 232, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(181, 148, 245, 0.035) 1px, transparent 1px);
   background-size: 120px 120px;
 }
 
-/* Faixa de varredura diagonal/horizontal bem suave */
+/* Faixa de varredura desativada para evitar cortes de tonalidade */
 #aero-bg::before{
-  content: "";
-  position: absolute;
-  inset: -40% 0;
-  background: linear-gradient(
-    180deg,
-    transparent 0%,
-    rgba(124, 166, 232, 0.035) 46%,
-    rgba(181, 148, 245, 0.055) 50%,
-    rgba(124, 166, 232, 0.03) 54%,
-    transparent 100%
-  );
-  animation: scanWave 16s linear infinite;
+  content: none;
 }
 
 /* Marcas laterais tipo escala/log */
@@ -87,18 +77,10 @@ body{
 
 /* ==== BACKGROUND RETRO ==== */
 body::before{
-  content:""; position:fixed; inset:0; pointer-events:none; z-index:0;
-  background-image: linear-gradient(rgba(165, 180, 255, 0.03) 1px, transparent 1px);
-  background-size: 100% 3px;
-  mix-blend-mode: overlay;
-  opacity:0.5;
+  content: none;
 }
 body::after{
-  content:""; position:fixed; inset:0; pointer-events:none; z-index:0;
-  background:
-    radial-gradient(1100px 550px at 15% 15%, rgba(92, 118, 214, 0.07), transparent 38%),
-    radial-gradient(900px 550px at 85% 85%, rgba(145, 98, 224, 0.06), transparent 38%);
-  mix-blend-mode: screen; opacity:0.8;
+  content: none;
 }
 
 /* ==== CONTAINER ==== */
@@ -110,7 +92,7 @@ body::after{
 /* ==== JANELA DE SISTEMA DO BLOG ==== */
 .sys-blog-frame{
   position:relative;
-  background: rgba(12, 11, 24, 0.78);
+  background: rgba(12, 11, 24, 0.88);
   border: 1px solid rgba(124, 166, 232, 0.34);
   border-radius: 6px;
   box-shadow: 6px 6px 0 rgba(27, 21, 54, 0.92), 0 18px 45px var(--panel-shadow);
@@ -244,7 +226,7 @@ nav a:hover{
 /* ==== POSTS ==== */
 .post{
   position: relative;
-  background: linear-gradient(180deg, rgba(135, 155, 240, 0.055), rgba(16, 15, 32, 0.84));
+  background: linear-gradient(180deg, rgba(22, 20, 42, 0.94), rgba(14, 13, 28, 0.96));
   color:var(--soft-white);
   padding:1.5rem 1.6rem; border-radius:6px;
   border:1px solid rgba(124, 166, 232, 0.2);
@@ -254,7 +236,6 @@ nav a:hover{
   font-size: 1.08rem; line-height: 1.65;
   text-align: justify;
   width:100%; display:block;
-  backdrop-filter: blur(8px) saturate(110%);
   transition: transform .28s cubic-bezier(.2,.9,.2,1),
               box-shadow .28s ease, border-color .28s ease, background .28s ease;
 }
@@ -263,7 +244,7 @@ nav a:hover{
   box-shadow: 6px 6px 0 rgba(27, 21, 54, 0.88), 0 24px 55px rgba(4, 3, 12, 0.72), 0 0 24px rgba(124, 166, 232, 0.12);
   border-color: rgba(181, 148, 245, 0.36);
   border-left-color: var(--accent-pink);
-  background: linear-gradient(180deg, rgba(151, 184, 255, 0.075), rgba(20, 18, 40, 0.88));
+  background: linear-gradient(180deg, rgba(26, 24, 50, 0.96), rgba(17, 15, 34, 0.98));
 }
 .post h4{
   font-family: "Special Elite", "Courier New", monospace;
@@ -307,14 +288,13 @@ nav a:hover{
 
 /* ==== POST DESTAQUE ==== */
 .post.destaque{
-  background: linear-gradient(135deg, rgba(181, 148, 245, 0.11), rgba(18, 16, 36, 0.86) 50%, rgba(124, 166, 232, 0.1));
+  background: linear-gradient(135deg, rgba(32, 25, 56, 0.95), rgba(16, 15, 32, 0.96) 50%, rgba(20, 26, 52, 0.95));
   color: var(--soft-white);
   border: 1px dashed rgba(181, 148, 245, 0.42);
   border-left: 3px solid var(--accent-amber);
   text-align:center;
   font-style:italic; padding:1.6rem 1.8rem;
   margin-bottom:2rem; border-radius:6px;
-  backdrop-filter: blur(8px) saturate(110%);
   box-shadow: 4px 4px 0 rgba(27, 21, 54, 0.75), inset 0 0 24px rgba(181, 148, 245, 0.06), 0 14px 30px rgba(4, 3, 12, 0.55);
 }
 .note-tag{
