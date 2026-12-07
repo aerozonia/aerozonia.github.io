@@ -107,9 +107,13 @@
     "src": "./imgGaleria/34Assinado.jpg",
     "alt": "4RKANIA SIGNOS"
   },
-   {
+  {
     "src": "./imgGaleria/4arkaniaSignosCardsS.jpg",
     "alt": "4RKANIA SIGNOS 02"
+  },
+  {
+    "src": "./imgGaleria/173.jpg",
+    "alt": "Fanart Karina armageddon"
   }
 
 ]
