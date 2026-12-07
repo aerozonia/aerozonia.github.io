@@ -3,16 +3,35 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Galeria</title>
+    <title>Galeria // Aerozonia</title>
     <link rel="stylesheet" href="estiloGaleria.css">
 
-    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Caveat:wght@400..700&family=Libertinus+Keyboard&family=Passero+One&family=Passion+One:wght@400;700;900&family=Sriracha&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
     <link rel="shortcut icon" href="./imagens/CREDITOSIMGCENTRAL.png" type="image/x-icon">
 </head>
 <body>
     <header>
-        <h1>GALERIA</h1>
-        <img class="header-gif" src="./imagens/esqueNeon.jpg" alt="gif computer">
+        <div class="header-window">
+            <div class="window-bar">
+                <span class="window-title">AEROZONIA // ARQUIVO_VISUAL</span>
+                <div class="window-controls">
+                    <span>_</span>
+                    <span>□</span>
+                    <span>×</span>
+                </div>
+            </div>
+
+            <div class="header-body">
+                <img class="header-gif" src="./imagens/esqueNeon.jpg" alt="Icone Galeria">
+                <div class="header-text">
+                    <span class="header-tag">● DIRETÓRIO DE ARTES & PROJETOS</span>
+                    <h1>GALERIA</h1>
+                    <p>Ilustrações, fanarts e experimentos visuais</p>
+                </div>
+            </div>
+        </div>
     </header>
 
     <nav>
@@ -25,14 +44,16 @@
     </nav>
 
     <!-- GALERIA ÚNICA -->
-    <div class="gallery" id="gallery"></div> <!-- FIM GALERIA -->
+    <main>
+        <div class="gallery" id="gallery"></div>
+    </main>
 
     <div class="voltar-inicio">
-        <a href="index.html">VOLTAR</a>
+        <a href="index.html">◀ VOLTAR</a>
     </div>
 
     <footer>
-        <p>aerozonia 00:00 - Todos os direitos reservados</p>
+        <p>aerozonia 00:00 — Todos os direitos reservados</p>
     </footer>
 
     <!-- MODAL -->
@@ -40,6 +61,10 @@
         <span class="close" title="Fechar">×</span>
         <button type="button" class="nav-btn prev" id="prevBtn" title="Anterior">❮</button>
         <div class="modal-content-wrapper">
+            <div class="modal-topbar">
+                <span id="modalCounter">ARQUIVO_01 / 01</span>
+                <div class="modal-dots"><span></span><span></span><span></span></div>
+            </div>
             <img class="modal-content" id="imgModal" alt="">
             <div id="caption"></div>
         </div>
@@ -51,6 +76,7 @@
         const modal = document.getElementById("myModal");
         const modalImg = document.getElementById("imgModal");
         const captionText = document.getElementById("caption");
+        const modalCounter = document.getElementById("modalCounter");
         const closeBtn = document.querySelector(".close");
         const prevBtn = document.getElementById("prevBtn");
         const nextBtn = document.getElementById("nextBtn");
@@ -67,6 +93,10 @@
             modalImg.src = img.src;
             modalImg.alt = img.alt;
             captionText.textContent = img.alt;
+
+            const atual = String(currentIndex + 1).padStart(2, "0");
+            const total = String(imgs.length).padStart(2, "0");
+            modalCounter.textContent = `ARQUIVO_${atual} / ${total}`;
         }
 
         function closeModal() {
@@ -86,21 +116,32 @@
                 return response.json();
             })
             .then(items => {
-                items.forEach(item => {
+                items.forEach((item, index) => {
                     const card = document.createElement("div");
                     card.className = "gallery-item";
+                    card.setAttribute("data-index", `IMG_${String(index + 1).padStart(2, "0")}`);
 
                     const img = document.createElement("img");
                     img.src = item.src;
                     img.alt = item.alt;
+                    img.loading = "lazy";
+
+                    const shine = document.createElement("div");
+                    shine.className = "shine";
+
+                    const label = document.createElement("div");
+                    label.className = "item-label";
+                    label.textContent = item.alt;
 
                     card.appendChild(img);
+                    card.appendChild(shine);
+                    card.appendChild(label);
                     galleryContainer.appendChild(card);
                 });
 
                 imgs = Array.from(document.querySelectorAll(".gallery-item img"));
-                imgs.forEach((img, index) => {
-                    img.addEventListener("click", () => openModal(index));
+                document.querySelectorAll(".gallery-item").forEach((card, index) => {
+                    card.addEventListener("click", () => openModal(index));
                 });
             })
             .catch(err => console.error(err));
@@ -116,9 +157,7 @@
         });
 
         modal.addEventListener("click", (e) => {
-            if (e.target === modal) {
-                closeModal();
-            }
+            if (e.target === modal) closeModal();
         });
 
         document.addEventListener("keydown", (e) => {
