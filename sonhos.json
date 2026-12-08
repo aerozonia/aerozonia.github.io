@@ -1,0 +1,72 @@
+[
+  {
+    "id": "061",
+    "data": "03.11.2026",
+    "ano": "2026",
+    "titulo": "EXEMPLO 001",
+    "cor": "cyan",
+    "tags": ["#lúcido", "#oceano", "#voo"],
+    "resumo": "Estava voando rente à superfície de um oceano cor de lavanda profunda. No centro, um farol colossal feito de vidro maciço emitia espirais de luz dourada. Conforme me aproximava, percebi que o interior guardava uma espiral infinita de relógios de água e mapas celestes flutuantes...",
+    "textoCompleto": [
+      "Estava voando rente à superfície de um oceano cor de lavanda profunda. A água não fazia ondas comuns; ela parecia feita de seda líquida que refletia constelações desconhecidas mesmo sob um céu de crepúsculo eterno.",
+      "No centro desse mar, um farol colossal feito de vidro maciço emitia espirais de luz dourada. Conforme me aproximava, percebi que o interior não tinha escadas, mas sim uma espiral infinita de relógios de água e mapas celestes flutuantes que giravam em câmera lenta.",
+      "O vento carregava o som distante de sinos submersos e engrenagens antigas. Quando toquei a superfície externa do vidro, ela estava morna e pulsava como se o farol estivesse respirando."
+    ]
+  },
+  {
+    "id": "060",
+    "data": "24.10.2026",
+    "ano": "2026",
+    "titulo": "EXEMPLO 002",
+    "cor": "purple",
+    "tags": ["#arquitetura", "#labirinto", "#nostalgia"],
+    "resumo": "Livros empilhados até o céu sob uma noite eterna cheia de cometas. As páginas flutuavam como folhas secas ao vento, formando constelações de papel. Encontrei uma porta de madeira antiga no meio dos corredores que dava para o quintal da minha infância...",
+    "textoCompleto": [
+      "Livros empilhados até o céu sob uma noite eterna cheia de cometas. As estantes não tinham fim e se curvavam umas sobre as outras como raízes de árvores gigantescas.",
+      "As páginas soltas flutuavam como folhas secas ao vento, formando constelações de papel luminoso. Cada vez que eu pegava um livro, o título mudava de idioma antes que eu pudesse terminar de ler a primeira frase.",
+      "Encontrei uma porta de madeira antiga e descascada bem no meio de um corredor estreito. Ao abri-la, ela dava diretamente para o quintal da minha infância, mas o céu acima da casa continuava completamente cósmico e silencioso."
+    ]
+  },
+  {
+    "id": "059",
+    "data": "12.09.2026",
+    "ano": "2026",
+    "titulo": "EXEMPLO 003",
+    "cor": "gold",
+    "tags": ["#espacial", "#fantasia"],
+    "resumo": "O chão da plataforma era feito de poeira dourada e fragmentos de gelo reluzente. Havia uma estação de trem suspensa no vácuo, onde passageiros sem rosto esperavam por um expresso interplanetário. Ao olhar para baixo, a curvatura do planeta refletia tons de âmbar e prata...",
+    "textoCompleto": [
+      "O chão da plataforma era feito de poeira dourada compacta e fragmentos de gelo reluzente que estalavam sob meus passos sem fazer som algum.",
+      "Havia uma estação de trem vitoriana suspensa no vácuo, com postes de luz acesos e bancos de ferro forjado, onde passageiros translúcidos esperavam por um expresso interplanetário.",
+      "Ao olhar para baixo pela borda da plataforma, a curvatura colossal do planeta refletia tons de âmbar e prata. O bilheteiro me entregou um ticket de papelão perfurado com coordenadas estelares antigas no lugar do destino."
+    ]
+  },
+  {
+    "id": "058",
+    "data": "08.08.2026",
+    "ano": "2026",
+    "titulo": "EXEMPLO 004",
+    "cor": "cyan",
+    "tags": ["#cidade", "#nostalgia"],
+    "resumo": "Trens silenciosos chegavam em plataformas cobertas por névoa lilás e luzes de neon difusas. Passageiros carregavam lanternas de papel que mudavam de cor conforme a proximidade dos trilhos. Tentei embarcar no trem número 7, mas os degraus eram feitos de água corrente...",
+    "textoCompleto": [
+      "Trens silenciosos deslizavam pelos trilhos e chegavam em plataformas cobertas por uma névoa azul-lilás espessa e luzes de neon difusas que zumbiam baixinho.",
+      "Os passageiros carregavam lanternas de papel que mudavam de cor conforme a proximidade dos trilhos — passando de azul frio para magenta vibrante quando uma composição se aproximava.",
+      "Tentei embarcar no trem número 7, mas os degraus eram feitos de água corrente congelada no tempo, e cada vagão parecia guardar uma sala de cinema antiga passando filmes em preto e branco."
+    ]
+  },
+   {
+    "id": "058",
+    "data": "08.08.2026",
+    "ano": "2026",
+    "titulo": "EXEMPLO 005",
+    "cor": "cyan",
+    "tags": ["#cidade", "#nostalgia"],
+    "resumo": "Trens silenciosos chegavam em plataformas cobertas por névoa lilás e luzes de neon difusas. Passageiros carregavam lanternas de papel que mudavam de cor conforme a proximidade dos trilhos. Tentei embarcar no trem número 7, mas os degraus eram feitos de água corrente...",
+    "textoCompleto": [
+      "Trens silenciosos deslizavam pelos trilhos e chegavam em plataformas cobertas por uma névoa azul-lilás espessa e luzes de neon difusas que zumbiam baixinho.",
+      "Os passageiros carregavam lanternas de papel que mudavam de cor conforme a proximidade dos trilhos — passando de azul frio para magenta vibrante quando uma composição se aproximava.",
+      "Tentei embarcar no trem número 7, mas os degraus eram feitos de água corrente congelada no tempo, e cada vagão parecia guardar uma sala de cinema antiga passando filmes em preto e branco."
+    ]
+  }
+]
