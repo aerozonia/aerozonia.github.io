@@ -130,7 +130,8 @@
         if (!resposta.ok) throw new Error(`HTTP ${resposta.status}`);
 
         const dados = await resposta.json();
-        sonhos = Array.isArray(dados) ? dados : [];
+        const listaBruta = Array.isArray(dados) ? dados : [];
+        sonhos = listaBruta.filter((sonho) => !sonho.oculto);
 
         if (totalEntriesHeader) totalEntriesHeader.textContent = sonhos.length;
 
