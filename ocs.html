@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OCs // aerozonia 00:00</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Michroma&family=Slackey&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="ocs.css">
+  <link rel="shortcut icon" href="imagens/favicon.png" type="image/x-icon">
+</head>
+<body>
+
+  <div class="log-shell">
+    <!-- Barra de sistema no topo -->
+    <div class="sys-bar">
+      <span class="sys-path">SYS://AEROZONIA/OCS.LOG</span>
+      <a href="index.html" class="voltar-link">← VOLTAR</a>
+    </div>
+
+    <!-- Cabeçalho do arquivo -->
+    <header class="log-header">
+      <div class="log-meta-row">
+        <span class="log-tag">ID_00:00</span>
+        <span class="log-tag">ARQUIVO: OCs</span>
+        <span class="log-tag is-accent">REGISTRO DE PERSONAGENS</span>
+      </div>
+      <h1>OCS</h1>
+      <p class="log-note">// NOTA_DO_ARQUIVO.TXT — clique em um bloquinho para abrir a ficha em janela.</p>
+
+      <div class="filter-bar" id="oc-filters">
+        <button type="button" class="is-active" data-filter="todos">[00] TODOS</button>
+        <button type="button" data-filter="ARK4NIA">[01] ARK4NIA</button>
+        <button type="button" data-filter="CIPH3R">[02] CIPH3R</button>
+      </div>
+    </header>
+
+    <!-- Bloquinhos dos personagens -->
+    <main class="log-body">
+      <div class="oc-blocks" id="oc-blocks" aria-live="polite">
+        <p class="log-loading">carregando registros...</p>
+      </div>
+    </main>
+
+    <footer class="log-footer">
+      aerozonia 00:00 - Todos os direitos reservados.
+    </footer>
+  </div>
+
+  <!-- Modal da ficha do personagem -->
+  <div class="modal-backdrop" id="oc-modal" role="dialog" aria-modal="true" aria-labelledby="modal-oc-title" hidden>
+    <div class="modal-window">
+      <div class="modal-topbar">
+        <span id="modal-sys-code">SYS://AEROZONIA/FICHA.LOG</span>
+        <button type="button" class="modal-close" id="modal-close" aria-label="Fechar ficha">[X] FECHAR</button>
+      </div>
+      <div class="modal-content" id="modal-content"></div>
+    </div>
+  </div>
+
+  <script>
+    let registrosOC = [];
+    let ultimoFoco = null;
+
+    const modal = document.getElementById('oc-modal');
+    const modalContent = document.getElementById('modal-content');
+    const modalSysCode = document.getElementById('modal-sys-code');
+    const closeBtn = document.getElementById('modal-close');
+
+    async function carregarOCs() {
+      const container = document.getElementById('oc-blocks');
+      try {
+        const res = await fetch('ocs.json');
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        registrosOC = await res.json();
+        renderBloquinhos('todos');
+      } catch (err) {
+        container.innerHTML = '<p class="log-loading">falha ao ler <code>ocs.json</code>.</p>';
+      }
+    }
+
+    function renderBloquinhos(filtro) {
+      const container = document.getElementById('oc-blocks');
+      container.innerHTML = '';
+
+      const lista = filtro === 'todos'
+        ? registrosOC
+        : registrosOC.filter(oc => (oc.universo || '').toLowerCase() === filtro.toLowerCase());
+
+      if (lista.length === 0) {
+        container.innerHTML = '<p class="log-loading">nenhum registro nesse filtro.</p>';
+        return;
+      }
+
+      lista.forEach((oc, idx) => {
+        const num = String(idx + 1).padStart(2, '0');
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'oc-block';
+        btn.innerHTML = `
+          <div class="oc-block-top">
+            <span>#${num}</span>
+            <span>${oc.universo || 'OC'}</span>
+          </div>
+          <div class="oc-block-img">
+            <img src="${oc.avatar}" alt="${oc.nome}" loading="lazy">
+          </div>
+          <div class="oc-block-footer">
+            <strong class="oc-block-name">${oc.nome}</strong>
+            <span class="oc-block-sub">${oc.papel || ''}</span>
+          </div>
+        `;
+        btn.addEventListener('click', (e) => abrirModal(oc, e.currentTarget));
+        container.appendChild(btn);
+      });
+    }
+
+    function abrirModal(oc, triggerEl) {
+      ultimoFoco = triggerEl || null;
+      modalSysCode.textContent = `SYS://AEROZONIA/${(oc.codigo || oc.id || 'OC').toUpperCase()}.LOG`;
+
+      const cores = (oc.paleta || []).map(hex => `
+        <button type="button" class="hex-chip" data-hex="${hex}" title="Copiar ${hex}">
+          <span class="hex-dot" style="background:${hex};"></span>
+          <span>${hex}</span>
+        </button>
+      `).join('');
+
+      const curiosidades = (oc.curiosidades || []).map(item => `<li>${item}</li>`).join('');
+
+      const vinculos = (oc.vinculos || []).map(rel => `
+        <div class="rel-card">
+          <strong>${rel.nome}</strong>
+          <span>${rel.nota}</span>
+        </div>
+      `).join('');
+
+      modalContent.innerHTML = `
+        <div class="ficha-modal-grid">
+          <div class="ficha-visual">
+            <div class="ficha-img-box">
+              <img src="${oc.fullbody || oc.avatar}" alt="Referência de ${oc.nome}">
+            </div>
+            ${cores ? `
+              <div class="ficha-box">
+                <span class="ficha-label">// PALETA.HEX</span>
+                <div class="hex-list">${cores}</div>
+              </div>
+            ` : ''}
+          </div>
+
+          <div class="ficha-info">
+            <div class="ficha-badges">
+              ${oc.universo ? `<span class="badge-item">${oc.universo}</span>` : ''}
+              ${oc.papel ? `<span class="badge-item">${oc.papel}</span>` : ''}
+            </div>
+
+            <h2 id="modal-oc-title">${oc.nome}</h2>
+
+            ${oc.citacao ? `<blockquote class="ficha-quote">${oc.citacao}</blockquote>` : ''}
+
+            <dl class="ficha-specs">
+              <div class="spec-cell"><dt>IDADE</dt><dd>${oc.idade || '—'}</dd></div>
+              <div class="spec-cell"><dt>ALTURA</dt><dd>${oc.altura || '—'}</dd></div>
+              <div class="spec-cell"><dt>ANIV.</dt><dd>${oc.aniversario || '—'}</dd></div>
+              <div class="spec-cell"><dt>PRONOMES</dt><dd>${oc.pronomes || '—'}</dd></div>
+            </dl>
+
+            ${oc.sobre ? `
+              <div class="ficha-sec">
+                <h3>// SOBRE.TXT</h3>
+                <p>${oc.sobre}</p>
+              </div>
+            ` : ''}
+
+            ${curiosidades ? `
+              <div class="ficha-sec">
+                <h3>// CURIOSIDADES.TXT</h3>
+                <ul class="ficha-ul">${curiosidades}</ul>
+              </div>
+            ` : ''}
+
+            ${vinculos ? `
+              <div class="ficha-sec">
+                <h3>// VINCULOS.LOG</h3>
+                <div class="ficha-rels">${vinculos}</div>
+              </div>
+            ` : ''}
+          </div>
+        </div>
+      `;
+
+      modalContent.querySelectorAll('.hex-chip').forEach(chip => {
+        chip.addEventListener('click', () => {
+          const hex = chip.dataset.hex;
+          const txt = chip.querySelector('span:last-child');
+          const old = txt.textContent;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(hex).catch(() => {});
+          }
+          txt.textContent = 'COPIADO';
+          setTimeout(() => { txt.textContent = old; }, 900);
+        });
+      });
+
+      modal.hidden = false;
+      document.body.classList.add('modal-open');
+      closeBtn.focus();
+    }
+
+    function fecharModal() {
+      modal.hidden = true;
+      document.body.classList.remove('modal-open');
+      if (ultimoFoco) {
+        ultimoFoco.focus();
+        ultimoFoco = null;
+      }
+    }
+
+    closeBtn.addEventListener('click', fecharModal);
+
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) fecharModal();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !modal.hidden) fecharModal();
+    });
+
+    document.querySelectorAll('#oc-filters button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#oc-filters button').forEach(b => b.classList.remove('is-active'));
+        btn.classList.add('is-active');
+        renderBloquinhos(btn.dataset.filter);
+      });
+    });
+
+    carregarOCs();
+  </script>
+</body>
+</html>
