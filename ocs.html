@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -13,19 +14,19 @@
 <body>
 
   <div class="log-shell">
-    <!-- Barra de sistema no topo -->
+
     <div class="sys-bar">
       <span class="sys-path">SYS://AEROZONIA/OCS.LOG</span>
       <a href="index.html" class="voltar-link">← VOLTAR</a>
     </div>
 
-    <!-- Cabeçalho do arquivo -->
     <header class="log-header">
       <div class="log-meta-row">
         <span class="log-tag">ID_00:00</span>
         <span class="log-tag">ARQUIVO: OCs</span>
         <span class="log-tag is-accent">REGISTRO DE PERSONAGENS</span>
       </div>
+
       <h1>OCS</h1>
       <p class="log-note">// NOTA_DO_ARQUIVO.TXT — clique em um bloquinho para abrir a ficha em janela.</p>
 
@@ -36,7 +37,6 @@
       </div>
     </header>
 
-    <!-- Bloquinhos dos personagens -->
     <main class="log-body">
       <div class="oc-blocks" id="oc-blocks" aria-live="polite">
         <p class="log-loading">carregando registros...</p>
@@ -46,16 +46,20 @@
     <footer class="log-footer">
       aerozonia 00:00 - Todos os direitos reservados.
     </footer>
+
   </div>
 
   <!-- Modal da ficha do personagem -->
   <div class="modal-backdrop" id="oc-modal" role="dialog" aria-modal="true" aria-labelledby="modal-oc-title" hidden>
     <div class="modal-window">
+
       <div class="modal-topbar">
         <span id="modal-sys-code">SYS://AEROZONIA/FICHA.LOG</span>
         <button type="button" class="modal-close" id="modal-close" aria-label="Fechar ficha">[X] FECHAR</button>
       </div>
+
       <div class="modal-content" id="modal-content"></div>
+
     </div>
   </div>
 
@@ -70,13 +74,25 @@
 
     async function carregarOCs() {
       const container = document.getElementById('oc-blocks');
+
       try {
-        const res = await fetch('ocs.json');
-        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const res = await fetch('./oCs.json');
+
+        if (!res.ok) {
+          throw new Error('HTTP ' + res.status);
+        }
+
         registrosOC = await res.json();
         renderBloquinhos('todos');
+
       } catch (err) {
-        container.innerHTML = '<p class="log-loading">falha ao ler <code>ocs.json</code>.</p>';
+        console.error('Erro ao carregar OCs:', err);
+
+        container.innerHTML = `
+          <p class="log-loading">
+            falha ao ler oCs.json: ${err.message}
+          </p>
+        `;
       }
     }
 
@@ -86,7 +102,9 @@
 
       const lista = filtro === 'todos'
         ? registrosOC
-        : registrosOC.filter(oc => (oc.universo || '').toLowerCase() === filtro.toLowerCase());
+        : registrosOC.filter(oc =>
+            (oc.universo || '').toLowerCase() === filtro.toLowerCase()
+          );
 
       if (lista.length === 0) {
         container.innerHTML = '<p class="log-loading">nenhum registro nesse filtro.</p>';
@@ -95,30 +113,40 @@
 
       lista.forEach((oc, idx) => {
         const num = String(idx + 1).padStart(2, '0');
+
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'oc-block';
+
         btn.innerHTML = `
           <div class="oc-block-top">
             <span>#${num}</span>
             <span>${oc.universo || 'OC'}</span>
           </div>
+
           <div class="oc-block-img">
             <img src="${oc.avatar}" alt="${oc.nome}" loading="lazy">
           </div>
+
           <div class="oc-block-footer">
             <strong class="oc-block-name">${oc.nome}</strong>
             <span class="oc-block-sub">${oc.papel || ''}</span>
           </div>
         `;
-        btn.addEventListener('click', (e) => abrirModal(oc, e.currentTarget));
+
+        btn.addEventListener('click', (e) =>
+          abrirModal(oc, e.currentTarget)
+        );
+
         container.appendChild(btn);
       });
     }
 
     function abrirModal(oc, triggerEl) {
       ultimoFoco = triggerEl || null;
-      modalSysCode.textContent = `SYS://AEROZONIA/${(oc.codigo || oc.id || 'OC').toUpperCase()}.LOG`;
+
+      modalSysCode.textContent =
+        `SYS://AEROZONIA/${(oc.codigo || oc.id || 'OC').toUpperCase()}.LOG`;
 
       const cores = (oc.paleta || []).map(hex => `
         <button type="button" class="hex-chip" data-hex="${hex}" title="Copiar ${hex}">
@@ -127,7 +155,9 @@
         </button>
       `).join('');
 
-      const curiosidades = (oc.curiosidades || []).map(item => `<li>${item}</li>`).join('');
+      const curiosidades = (oc.curiosidades || [])
+        .map(item => `<li>${item}</li>`)
+        .join('');
 
       const vinculos = (oc.vinculos || []).map(rel => `
         <div class="rel-card">
@@ -138,10 +168,12 @@
 
       modalContent.innerHTML = `
         <div class="ficha-modal-grid">
+
           <div class="ficha-visual">
             <div class="ficha-img-box">
               <img src="${oc.fullbody || oc.avatar}" alt="Referência de ${oc.nome}">
             </div>
+
             ${cores ? `
               <div class="ficha-box">
                 <span class="ficha-label">// PALETA.HEX</span>
@@ -151,6 +183,7 @@
           </div>
 
           <div class="ficha-info">
+
             <div class="ficha-badges">
               ${oc.universo ? `<span class="badge-item">${oc.universo}</span>` : ''}
               ${oc.papel ? `<span class="badge-item">${oc.papel}</span>` : ''}
@@ -161,10 +194,25 @@
             ${oc.citacao ? `<blockquote class="ficha-quote">${oc.citacao}</blockquote>` : ''}
 
             <dl class="ficha-specs">
-              <div class="spec-cell"><dt>IDADE</dt><dd>${oc.idade || '—'}</dd></div>
-              <div class="spec-cell"><dt>ALTURA</dt><dd>${oc.altura || '—'}</dd></div>
-              <div class="spec-cell"><dt>ANIV.</dt><dd>${oc.aniversario || '—'}</dd></div>
-              <div class="spec-cell"><dt>PRONOMES</dt><dd>${oc.pronomes || '—'}</dd></div>
+              <div class="spec-cell">
+                <dt>IDADE</dt>
+                <dd>${oc.idade || '—'}</dd>
+              </div>
+
+              <div class="spec-cell">
+                <dt>ALTURA</dt>
+                <dd>${oc.altura || '—'}</dd>
+              </div>
+
+              <div class="spec-cell">
+                <dt>ANIV.</dt>
+                <dd>${oc.aniversario || '—'}</dd>
+              </div>
+
+              <div class="spec-cell">
+                <dt>PRONOMES</dt>
+                <dd>${oc.pronomes || '—'}</dd>
+              </div>
             </dl>
 
             ${oc.sobre ? `
@@ -187,6 +235,7 @@
                 <div class="ficha-rels">${vinculos}</div>
               </div>
             ` : ''}
+
           </div>
         </div>
       `;
@@ -196,11 +245,16 @@
           const hex = chip.dataset.hex;
           const txt = chip.querySelector('span:last-child');
           const old = txt.textContent;
+
           if (navigator.clipboard && navigator.clipboard.writeText) {
             navigator.clipboard.writeText(hex).catch(() => {});
           }
+
           txt.textContent = 'COPIADO';
-          setTimeout(() => { txt.textContent = old; }, 900);
+
+          setTimeout(() => {
+            txt.textContent = old;
+          }, 900);
         });
       });
 
@@ -212,6 +266,7 @@
     function fecharModal() {
       modal.hidden = true;
       document.body.classList.remove('modal-open');
+
       if (ultimoFoco) {
         ultimoFoco.focus();
         ultimoFoco = null;
@@ -221,16 +276,22 @@
     closeBtn.addEventListener('click', fecharModal);
 
     modal.addEventListener('click', (e) => {
-      if (e.target === modal) fecharModal();
+      if (e.target === modal) {
+        fecharModal();
+      }
     });
 
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && !modal.hidden) fecharModal();
+      if (e.key === 'Escape' && !modal.hidden) {
+        fecharModal();
+      }
     });
 
     document.querySelectorAll('#oc-filters button').forEach(btn => {
       btn.addEventListener('click', () => {
-        document.querySelectorAll('#oc-filters button').forEach(b => b.classList.remove('is-active'));
+        document.querySelectorAll('#oc-filters button')
+          .forEach(b => b.classList.remove('is-active'));
+
         btn.classList.add('is-active');
         renderBloquinhos(btn.dataset.filter);
       });
@@ -238,5 +299,6 @@
 
     carregarOCs();
   </script>
+
 </body>
 </html>
