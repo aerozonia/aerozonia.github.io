@@ -1,3 +1,7 @@
+
+@charset "UTF-8";
+
+
 :root {
   --bg-paper: #171615;
   --bg-sheet: #ebe6dc;
@@ -50,6 +54,12 @@ body {
 }
 
 a,
+a:hover,
+a:focus-visible,
+a:active {
+  text-decoration: none;
+}
+
 button,
 [role="button"],
 .tag-pill,
@@ -147,7 +157,7 @@ button,
 .nav-links a:hover,
 .nav-links a.active {
   color: var(--accent-marker);
-  text-decoration: underline;
+  text-decoration: none;
 }
 
 /* --- LAYOUT PRINCIPAL --- */
@@ -439,6 +449,7 @@ button,
 .back-link:focus-visible {
   background: var(--bg-sheet);
   color: var(--ink);
+  text-decoration: none;
   transform: translateY(-2px);
 }
 
@@ -657,9 +668,5 @@ button,
 
   .modal-bottom-bar span {
     display: none;
-  }
-
-  .modal-bottom-bar .read-more-btn {
-    width: 100%;
   }
 }
