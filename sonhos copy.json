@@ -1,0 +1,75 @@
+[
+  {
+    "id": "001",
+    "data": "20.08.2026",
+    "ano": "2026",
+    "titulo": ":: 001 - TERROR ::",
+    "cor": "cyan",
+    "tags": ["#terror", "#MichaelMyers", "#premonicao"],
+    "resumo": "Agora lide com um grande crossover :3",
+    "textoCompleto": [
+      "Sonhei que estava no filme premonição e que enquanto tinha que tentar salvar todos da morte, o Michael Myers me perseguia... acordei às 03:44 com a cabeça doendo ¬¬",
+      "Foi uma merda."
+      
+    ]
+  },
+  {
+    "id": "002",
+    "data": "11.12.2026",
+    "ano": "2026",
+    "titulo": ":: 002 - CONTENDA ::",
+    "cor": "purple",
+    "tags": ["#guitarrinha", "#thebody", "#winter"],
+    "resumo": "Esse veio depois que eu acordei assustada porque sonhei que estava despencando em direção ao núcleo terrestre que nem aquela cena da Karina - em Dirty Work - rolando a ladeira... ",
+    "textoCompleto": [
+      "Bem, tecnicamente o segundo sonho da madrugada... Eu estava num lugar desconhecido, mas lembrava bastante uma daquelas ruas de Salvador, num restaurante, à noite, com algumas atrizes da série The Body e a Winter (aespa) - que estava provando guaraná pela primeira vez na vida -. Daí nós começamos a descer uma ladeira bem esquisita, onde eu estava gravando as meninas com um celular guitarrinha (na cor rosa e branco). Então, um garoto pediu o celular emprestado e saiu correndo. Fui assaltada na porra do sonho ¬¬",
+      "O fato é que corri atrás daquele moleque e entrei em várias casas estranhas, depois alguma coisa começou a me perseguir e finalmente eu acordei.",
+      "Eu quase nunca me lembro dos meus sonhos, e quando lembro é uma patifaria nesse nível."
+    ]
+  },
+  {
+    "id": "059",
+    "oculto": true,
+    "data": "12.09.2026",
+    "ano": "2026",
+    "titulo": "EXEMPLO 003",
+    "cor": "gold",
+    "tags": ["#espacial", "#fantasia"],
+    "resumo": "O chão da plataforma era feito de poeira dourada e fragmentos de gelo reluzente. Havia uma estação de trem suspensa no vácuo, onde passageiros sem rosto esperavam por um expresso interplanetário. Ao olhar para baixo, a curvatura do planeta refletia tons de âmbar e prata...",
+    "textoCompleto": [
+      "O chão da plataforma era feito de poeira dourada compacta e fragmentos de gelo reluzente que estalavam sob meus passos sem fazer som algum.",
+      "Havia uma estação de trem vitoriana suspensa no vácuo, com postes de luz acesos e bancos de ferro forjado, onde passageiros translúcidos esperavam por um expresso interplanetário.",
+      "Ao olhar para baixo pela borda da plataforma, a curvatura colossal do planeta refletia tons de âmbar e prata. O bilheteiro me entregou um ticket de papelão perfurado com coordenadas estelares antigas no lugar do destino."
+    ]
+  },
+  {
+    "id": "058",
+    "oculto": true,
+    "data": "08.08.2026",
+    "ano": "2026",
+    "titulo": "EXEMPLO 004",
+    "cor": "cyan",
+    "tags": ["#cidade", "#nostalgia"],
+    "resumo": "Trens silenciosos chegavam em plataformas cobertas por névoa lilás e luzes de neon difusas. Passageiros carregavam lanternas de papel que mudavam de cor conforme a proximidade dos trilhos. Tentei embarcar no trem número 7, mas os degraus eram feitos de água corrente...",
+    "textoCompleto": [
+      "Trens silenciosos deslizavam pelos trilhos e chegavam em plataformas cobertas por uma névoa azul-lilás espessa e luzes de neon difusas que zumbiam baixinho.",
+      "Os passageiros carregavam lanternas de papel que mudavam de cor conforme a proximidade dos trilhos — passando de azul frio para magenta vibrante quando uma composição se aproximava.",
+      "Tentei embarcar no trem número 7, mas os degraus eram feitos de água corrente congelada no tempo, e cada vagão parecia guardar uma sala de cinema antiga passando filmes em preto e branco."
+    ]
+  },
+   {
+    "id": "058",
+    "oculto": true,
+    "data": "08.08.2026",
+    "ano": "2026",
+    "titulo": "EXEMPLO 005",
+    "cor": "cyan",
+    "tags": ["#cidade", "#nostalgia"],
+    "resumo": "Trens silenciosos chegavam em plataformas cobertas por névoa lilás e luzes de neon difusas. Passageiros carregavam lanternas de papel que mudavam de cor conforme a proximidade dos trilhos. Tentei embarcar no trem número 7, mas os degraus eram feitos de água corrente...",
+    "textoCompleto": [
+      "Trens silenciosos deslizavam pelos trilhos e chegavam em plataformas cobertas por uma névoa azul-lilás espessa e luzes de neon difusas que zumbiam baixinho.",
+      "Os passageiros carregavam lanternas de papel que mudavam de cor conforme a proximidade dos trilhos — passando de azul frio para magenta vibrante quando uma composição se aproximava.",
+      "Tentei embarcar no trem número 7, mas os degraus eram feitos de água corrente congelada no tempo, e cada vagão parecia guardar uma sala de cinema antiga passando filmes em preto e branco."
+    ]
+  }
+]
