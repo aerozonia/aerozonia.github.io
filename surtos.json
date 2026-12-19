@@ -13,27 +13,14 @@
       
     ]
   },
+  
   {
     "id": "002",
-    "data": "11.12.2026",
-    "ano": "2026",
-    "titulo": ":: 002 - CONTENDA ::",
-    "cor": "purple",
-    "tags": ["#guitarrinha", "#thebody", "#winter"],
-    "resumo": "Esse veio depois que eu acordei assustada porque sonhei que estava despencando em direção ao núcleo terrestre que nem aquela cena da Karina - em Dirty Work - rolando a ladeira... ",
-    "textoCompleto": [
-      "Bem, tecnicamente o segundo sonho da madrugada... Eu estava num lugar desconhecido, mas lembrava bastante uma daquelas ruas de Salvador, num restaurante, à noite, com algumas atrizes da série The Body e a Winter (aespa) - que estava provando guaraná pela primeira vez na vida -. Daí nós começamos a descer uma ladeira bem esquisita, onde eu estava gravando as meninas com um celular guitarrinha (na cor rosa e branco). Então, um garoto pediu o celular emprestado e saiu correndo. Fui assaltada na porra do sonho ¬¬",
-      "O fato é que corri atrás daquele moleque e entrei em várias casas estranhas, depois alguma coisa começou a me perseguir e finalmente eu acordei.",
-      "Eu quase nunca me lembro dos meus sonhos, e quando lembro é uma patifaria nesse nível."
-    ]
-  },
-  {
-    "id": "003",
     "oculto": false,
     "data": "19.12.2026",
     "ano": "2026",
-    "titulo": ":: 003 - SPIRIT ::",
-    "cor": "gold",
+    "titulo": ":: 002 - SPIRIT ::",
+    "cor": "purple",
     "tags": ["#fanfic", "#desgosto","#insatisfacao"],
     "resumo": "Uma insatisfação sem fim que venho acumulando nesse site, pois anote o número.",
     "textoCompleto": [
