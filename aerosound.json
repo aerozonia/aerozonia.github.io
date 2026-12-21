@@ -1,0 +1,361 @@
+[
+  {
+    "id": "aespa-osts",
+    "category": "ost",
+    "meta": "OST",
+    "title": "æspa - OST's",
+    "cover": "./imagens/aespaOSTS.jpg",
+    "alt": "capa da playlist aespa OSTs",
+    "paragraphs": [
+      "\"aespa - OST's\" é uma lista de reprod. que eu - ærozonia ⩇⩇:⩇⩇ - criei para as OSTs oficiais do aespa para dramas, séries, filmes e franquias de jogos.",
+      "*Obs.01: Decidi não incluir \"ZOOM ZOOM\", OST para o anime \"Beyblade\", porque se tornou b-side oficial do primeiro single album japonês do aespa \"Hot Mess\".",
+      "*Obs.02: Não adicionei \"Get Goin\" na lista de reprod. do youtube porque não deu oO\"",
+      "*Obs.03: Crédito da imagem de capa desta lista usada neste site: \"77dd:D\" @mangoguo_ (twitter)"
+    ],
+    "youtube": "https://www.youtube.com/watch?v=fvtzZFhrKLE&list=PLGNFEIqey9IGeMJp-yDUFDLFUg8V0GmpZ",
+    "spotify": "https://open.spotify.com/playlist/2NrR7VWPdwsV9og32V9un4"
+  },
+  {
+    "id": "santa-baby",
+    "category": "single",
+    "meta": "2026 • SINGLE",
+    "title": "SANTA BABY",
+    "cover": "./imagens/santa baby.jpg",
+    "alt": "capa do single Santa Baby do aespa",
+    "paragraphs": [
+      "<strong>Santa Baby</strong> é um single digital colaborativo em inglês do <strong>aespa</strong> com a cantora <strong>Eartha Kitt</strong>, lançado em 13 de novembro de 2026. A faixa reúne as vozes de Karina, Giselle, Winter e Ningning aos vocais originais gravados por Eartha Kitt em 1953."
+    ],
+    "youtube": "https://www.youtube.com/watch?v=Oh8Gy7MXJ1k",
+    "spotify": "https://open.spotify.com/intl-pt/track/5bwxKxLPeSxGy38JSYBeXk"
+  },
+  {
+    "id": "synk-aexis-line-units",
+    "category": "special",
+    "meta": "2026 • UNITS",
+    "title": "SYNK : aeXIS LINE - 2026 Special Digital Single (units)",
+    "cover": "./imagens/aexisSpecial.jpg",
+    "alt": "capa do single especial SYNK aeXIS LINE units",
+    "paragraphs": [
+      "Em 9 de agosto de 2026, o <strong>aespa</strong> lançou oficialmente <strong>“Serenade”</strong> e <strong>“Lollipop”</strong>, reunidas no single digital especial <em>SYNK: aeXIS LINE</em>. As duas faixas, apresentadas originalmente durante o show do grupo no Tokyo Dome, marcaram a estreia oficial das primeiras subunidades do aespa.",
+      "<strong>“Serenade”</strong>, interpretada por Karina &amp; Winter, aposta em uma sonoridade EDM com sintetizadores marcantes e vocal chops, transmitindo uma mensagem de confiança e liberdade para viver de acordo com a própria vontade. Já <strong>“Lollipop”</strong>, de Giselle &amp; Ningning, segue por um caminho R&amp;B mais doce e sonhador, com as duas integrantes participando da composição e da letra da música. [wikipedia]"
+    ],
+    "youtube": "https://www.youtube.com/playlist?list=OLAK5uy_mM7tBrmOojjJ455XaS0mfZQz6hzTU7YXY",
+    "spotify": "https://open.spotify.com/intl-pt/album/0yGIibObNeYQ37RunoFjtG?si=6All1D9ORIuDuzuoyz0zbQ"
+  },
+  {
+    "id": "kiss-n-tell",
+    "category": "single",
+    "meta": "2026 • JP SINGLE",
+    "title": "KISS N TELL",
+    "cover": "./imagens/Aespa_-_Kiss_n_Tell_EP.jpg",
+    "alt": "capa do EP Kiss n Tell do aespa",
+    "paragraphs": [
+      "<strong>Kiss n Tell</strong> é uma canção gravada pelo <strong>aespa</strong> para seu primeiro EP em japonês, de mesmo nome. Foi lançada como o primeiro single do EP pela tranqueira da SM e a oportunista da Warner Japan em 24 de julho de 2026."
+    ],
+    "youtube": "https://www.youtube.com/watch?v=inxzQt78lOk",
+    "spotify": "https://open.spotify.com/intl-pt/album/5pwhf4kv2qX10i6k2uJsFp?si=TLFA-BUwQxGCAVk2t33yWA"
+  },
+  {
+    "id": "lemonade",
+    "category": "album",
+    "meta": "2026 • FULL ALBUM",
+    "title": "LEMONADE",
+    "cover": "./imagens/Lemonade_-_Aespa160.jpg",
+    "alt": "capa do álbum LEMONADE do aespa",
+    "paragraphs": [
+      "<strong>Lemonade</strong> é o segundo álbum de estúdio do grupo feminino sul-coreano <strong>aespa</strong>, também conhecido como <em>A(lbum)OTY 2026</em>, lançado pela SM Entertainment em 29 de maio de 2026. Ele contém dez faixas, incluindo os singles \"WDA (Whole Different Animal)\" e \"Lemonade\". [wikipedia]"
+    ],
+    "youtube": "https://www.youtube.com/watch?v=83C3TZ4Zm_o",
+    "spotify": "https://open.spotify.com/intl-pt/album/2233LC6uuoi67lGcO2OaBm?si=e-AA5s_ZQz6y0JDmlmC7nQ"
+  },
+  {
+    "id": "synk-aexis-line",
+    "category": "special",
+    "meta": "2025 • SPECIAL",
+    "title": "SYNK:aeXIS Line",
+    "cover": "./imagens/Aespa_-_Synk_Aexis_Line_special_digital_single.jpg",
+    "alt": "capa do single especial SYNK aeXIS Line",
+    "paragraphs": [
+      "SYNK: aeXIS Line é o segundo single album especial do aespa, tinha que ser o terceiro, mas a incompetente da SM Ent. não lançou oficialmente os solos da HYPELINE tour (e provavelmente nem vai). Foi lançado em 17 de novembro de 2025 (data do aniversário de debut do grupo) num horário pavoroso - 12:00 kts com o intuito de ser sabotado mesmo, não teve nem banner na página inicial do melon - e contém quatro incríveis faixas que foram escritas pelas membros: Good Stuff (Karina), Blue (Winter), Tornado (Giselle) e Ketchup and Lemonade (Ningning)."
+    ],
+    "youtube": "https://www.youtube.com/playlist?list=OLAK5uy_mkvgqM0nnLIRmGiCIVgg_JhihdGYtGY_M",
+    "spotify": "https://open.spotify.com/album/74gHwFGwl4KWA3sD8ZmAbJ"
+  },
+  {
+    "id": "rich-man",
+    "category": "album",
+    "meta": "2025 • MINI ALBUM",
+    "title": "RICH MAN",
+    "cover": "./imagens/Aespa_-_Rich_Man.png",
+    "alt": "capa do EP RICH MAN do aespa",
+    "paragraphs": [
+      "\"Rich Man\" é o sexto mini album do aespa. Foi lançado pela SM Entertainment em 05 de setembro de 2025 e contém seis faixas maravilhosas (SÉRIO!), incluindo o single principal de mesmo nome."
+    ],
+    "youtube": "https://www.youtube.com/watch?v=5oQVTnq-UKk",
+    "spotify": "https://open.spotify.com/intl-pt/album/3rUhGAdzBVzicwTPAVQjXu"
+  },
+  {
+    "id": "dark-arts",
+    "category": "single",
+    "meta": "2025 • COLAB",
+    "title": "DARK ARTS",
+    "cover": "./imagens/aespa - Dark Arts.png",
+    "alt": "capa do single DARK ARTS",
+    "paragraphs": [
+      "\"Dark Arts\" é o primeiro single promocional em inglês do aespa. Foi lançado em 15 de julho de 2025 para o jogo PUBG: Battlegrounds. [aespa wiki]"
+    ],
+    "youtube": "https://www.youtube.com/watch?v=Mk-lWh31BK4",
+    "spotify": "https://open.spotify.com/intl-pt/track/2wRXvIGUTRWod4yp1k3bGN"
+  },
+  {
+    "id": "dirty-work",
+    "category": "single",
+    "meta": "2025 • SINGLE ALBUM",
+    "title": "DIRTY WORK",
+    "cover": "./imagens/Aespa_-_Dirty_Work.png",
+    "alt": "capa do single album DIRTY WORK",
+    "paragraphs": [
+      "\"Dirty Work\" é o primeiro single album do aespa. Foi lançado em 27 de junho de 2025, com \"Dirty Work\" e \"Dirty Work (feat. Flo Milli)\" servindo como faixas-título duplas do single. O álbum físico vem em quatro versões: Dirty Case, Dirty Worker, Dirty Code e Dirty Crew Ring. [kpop wiki]"
+    ],
+    "youtube": "https://www.youtube.com/watch?v=M2WTUoy4y6E",
+    "spotify": "https://open.spotify.com/intl-pt/album/3L7i2VqeznnAqX5BG6gm3H"
+  },
+  {
+    "id": "whiplash",
+    "category": "album",
+    "meta": "2024 • MINI ALBUM",
+    "title": "WHIPLASH",
+    "cover": "./imagens/Aespa_-_Whiplash.png",
+    "alt": "capa do EP WHIPLASH",
+    "paragraphs": [
+      "\"Whiplash\" é o quinto mini album do aespa. Foi lançado pela SM Entertainment em 21 de outubro de 2024 e contém seis faixas, incluindo o single principal de mesmo nome (o mais icônico e longevo nos charts, se não me engano)."
+    ],
+    "youtube": "https://www.youtube.com/watch?v=jWQx2f-CErU",
+    "spotify": "https://open.spotify.com/intl-pt/album/7J41hCLBI2kEwL6RVSxfNx"
+  },
+  {
+    "id": "synk-parallel-line",
+    "category": "special",
+    "meta": "2024 • SPECIAL",
+    "title": "SYNK: PARALLEL LINE",
+    "cover": "./imagens/Aespa_-_Synk_Parallel_Line_special_digital_single.png",
+    "alt": "capa do single especial SYNK PARALLEL LINE",
+    "paragraphs": [
+      "\"Synk: Parallel Line\" é o primeiro single album especial do aespa. Foi lançado pela SM Entertainment em 09 de outubro de 2024 e contém quatro faixas que foram tocadas anteriormente na turnê Synk: Parallel Line: UP (Karina), SPARK (Winter), DOPAMINE (Giselle) e BORED! (Ningning)."
+    ],
+    "youtube": "https://youtube.com/playlist?list=OLAK5uy_kVV5EvVyYgUA7nfp2ryOmuX-LIJuJSHyQ&si=YMlMvNE7SMWJBwYM",
+    "spotify": "https://open.spotify.com/intl-pt/album/4vLGHlTnlIIxMSfefCY0cU"
+  },
+  {
+    "id": "hot-mess",
+    "category": "single",
+    "meta": "2024 • JP SINGLE",
+    "title": "HOT MESS",
+    "cover": "./imagens/images.jpg",
+    "alt": "capa do single japonês HOT MESS",
+    "paragraphs": [
+      "\"Hot Mess\" é o primeiro single album (de estreia) japonês do aespa. Foi lançado em 03 de julho de 2024, contendo a gostosinha música \"Sun and Moon\", a maioral \"ZOOM ZOOM\" e claro, a odiada dos maria vai com as outras - aka token stans do aespa - e mentes fraquíssimas, tudo o que nós MYs de verdade pedimos por meses nos templates enviados como sugestões no Kwangya 119, a title Hot Mess[aespa wiki]"
+    ],
+    "youtube": "https://www.youtube.com/watch?v=2iK3ccCsI6s",
+    "spotify": "https://open.spotify.com/intl-pt/album/2PvpuCui1GVO8DkFcCHzYU"
+  },
+  {
+    "id": "armageddon",
+    "category": "album",
+    "meta": "2024 • FULL ALBUM",
+    "title": "ARMAGEDDON",
+    "cover": "./imagens/Aespa_-_Armageddon.jpg",
+    "alt": "capa do álbum ARMAGEDDON",
+    "paragraphs": [
+      "\"Armageddon\" é o primeiro álbum de estúdio do aespa. Foi lançado pela SM Entertainment em 27 de maio de 2024 e contém dez faixas, incluindo dois singles, \"Supernova\" e \"Armageddon\". [wikipedia]",
+      "Armageddon literalmente o album do ano de 2024, e fale baixo com a menina!"
+    ],
+    "youtube": "https://www.youtube.com/watch?v=nFYwcndNuOY",
+    "spotify": "https://open.spotify.com/intl-pt/album/4SboBpuYojDm02qS4iFeJC"
+  },
+  {
+    "id": "supernova",
+    "category": "single",
+    "meta": "2024 • SINGLE",
+    "title": "SUPERNOVA",
+    "cover": "./imagens/Aespa_-_Supernova.png",
+    "alt": "capa do single SUPERNOVA",
+    "paragraphs": [
+      "\"Supernova\" é uma música gravada pelo grupo feminino sul-coreano aespa para seu primeiro álbum de estúdio, Armageddon. Foi lançada pela SM Entertainment em 13 de maio de 2024, como o primeiro single do álbum. Escrita por Kenzie e composta por ela ao lado de Paris Alexa e Dem Jointz, é uma música dance e hyperpop que incorpora hip-hop e EDM, com letras que comparam a visão de mundo expandida do aespa a uma supernova.",
+      "A música obteve enorme sucesso comercial na Coreia do Sul, marcando um all-kill perfeito e se tornando a primeira música do grupo a liderar o Circle Digital Chart. Permaneceu em primeiro lugar por onze semanas não consecutivas e se tornou o single de melhor desempenho do ano. \"Supernova\" também liderou as paradas em Hong Kong e entrou no top dez no Egito, Indonésia, Malásia, Cingapura e Taiwan. Alcançou o número 17 na Billboard Global 200 e o número seis no Global Excl. US, tornando-se seu primeiro hit no top dez nesta última parada. Recebeu vários elogios nas cerimônias de premiação de fim de ano, incluindo Canção do Ano no Korea Grand Music Awards de 2024, MAMA Awards de 2024, Melon Music Awards de 2024, 39º Golden Disc Awards e 22º Korean Music Awards. [wikipedia]"
+    ],
+    "youtube": "https://www.youtube.com/watch?v=phuiiNCxRMg",
+    "spotify": "https://open.spotify.com/intl-pt/track/58b0gBwBVjQfbbCU4xIvoy"
+  },
+  {
+    "id": "regret-of-the-times",
+    "category": "single",
+    "meta": "2024 • STATION",
+    "title": "REGRET OF THE TIMES",
+    "cover": "./imagens/aespa ROTT.jpg",
+    "alt": "capa do single REGRET OF THE TIMES",
+    "paragraphs": [
+      "\"Regret of the Times\" 시대유감 (時代遺憾) é o sétimo single digital da aespa. Foi lançado em 15 de janeiro de 2024 e é um remake de \"Regret of the Times\" de Seo Taiji and Boys do álbum completo de 1995 Seo Taiji and Boys IV. Foi o primeiro lançamento do STATION em 2024. [aespa wiki]"
+    ],
+    "youtube": "https://www.youtube.com/watch?v=xjBY3MLdvVQ",
+    "spotify": "https://open.spotify.com/intl-pt/track/6WJTEsLxWtSIlXML3NVSzA"
+  },
+  {
+    "id": "jingle-bell-rock",
+    "category": "single",
+    "meta": "2023 • SINGLE",
+    "title": "JINGLE BELL ROCK",
+    "cover": "./imagens/Jingle belle rock.jpg",
+    "alt": "capa do single JINGLE BELL ROCK",
+    "paragraphs": [
+      "\"Jingle Bell Rock\" é um mimo que a SM Ent. nos deu atrasadíssimo, pois pela arte do mv era para ter sido lançada em dezembro de 2022 e não em 24 de NOVEMBRO de 2023, mas essa empresa ordinária decidiu adiar mais uma vez um hit cunt do aespa para nos fazer passar raiva lançando \"Beautiful Christmas\" - uma colab. com o Red Velvet que nem MYs e nem Revluvies pediram - para tentar emplacar aquela bomba de winter album da empresa que também NINGUÉM pediu. Até este ano (2025), o aespa nunca performou Jingle Bell Rock nos gayos de final de ano nem para nos brindar com aquela cena icônica do filme Meninas Malvadas (Mean Girls). MORRA SM ENT. MORRA ! ! !"
+    ],
+    "youtube": "https://www.youtube.com/watch?v=HJYetAS7cVs",
+    "spotify": "https://open.spotify.com/intl-pt/track/0ijCESscFXtRc0dtDgu1Uv"
+  },
+  {
+    "id": "drama",
+    "category": "album",
+    "meta": "2023 • MINI ALBUM",
+    "title": "DRAMA",
+    "cover": "./imagens/Aespa_-_Drama.jpg",
+    "alt": "capa do EP DRAMA",
+    "paragraphs": [
+      "Drama é o quarto mini album do grupo feminino aespa. Foi lançado pela SM Entertainment em 10 de novembro de 2023 e contém seis faixas, incluindo o single principal de mesmo nome. [wikipedia]",
+      "Obs.: Foi com a title - DRAMA - que o fandom MY acordou para os streams no spotify, espera-se que continuem o legado dessa lenda."
+    ],
+    "youtube": "https://www.youtube.com/watch?v=D8VEhcPeSlc",
+    "spotify": "https://open.spotify.com/intl-pt/album/5NMtxQJy4wq3mpo3ERVnLs"
+  },
+  {
+    "id": "better-things",
+    "category": "single",
+    "meta": "2023 • SINGLE",
+    "title": "BETTER THINGS",
+    "cover": "./imagens/Aespa_-_Better_Things.png",
+    "alt": "capa do single BETTER THINGS",
+    "paragraphs": [
+      "\"Better Things\" é uma música do girl group aespa. Foi lançada em 18 de agosto de 2023 pela SM Entertainment e Warner Records como o primeiro single original em inglês do grupo. A música foi o segundo lançamento do grupo em 2023, após seu terceiro extended play, My World, em maio. Para promover a música, o aespa exibiu uma série de sitcom na web de 3 episódios, Better Things, com seu primeiro episódio lançado em 7 de agosto. Originalmente lançada como single independente, a música foi posteriormente incluída na edição digital do quarto extended play do grupo, Drama. [wikipedia]"
+    ],
+    "youtube": "https://www.youtube.com/watch?v=gfk3QLU1x0E",
+    "spotify": "https://open.spotify.com/intl-pt/track/6zZWoHlF2zNSLUNLvx4GUl"
+  },
+  {
+    "id": "my-world",
+    "category": "album",
+    "meta": "2023 • MINI ALBUM",
+    "title": "MY WORLD",
+    "cover": "./imagens/Aespa_-_My_World.png",
+    "alt": "capa do EP MY WORLD",
+    "paragraphs": [
+      "My World é o terceiro mini album do girl group aespa. Foi lançado pela SM Entertainment em 08 de maio de 2023 e contém seis faixas, incluindo o single de pré-lançamento \"Welcome to My World\" com Naevis e o single principal \"Spicy\" que alcançou o top três no Circle Digital Chart. Comparado aos tons sombrios, futuristas e influenciados pelo hyperpop de Savage (2021) e Girls (2022), o som pop mais brilhante de My World se baseia principalmente no dance e no R&amp;B, com melodias caracterizadas por \"batidas cativantes\" e vocais \"deliciosos\" do grupo. As músicas incorporam estilos ecléticos que vão do pop alternativo e dream pop ao synth-pop e balada. Descrito pela aespa como um retorno ao \"mundo real\" de Kwangya, o miniálbum mostra um novo lado do grupo em vários gêneros. [wikipedia]"
+    ],
+    "youtube": "https://www.youtube.com/watch?v=Os_heh8vPfs",
+    "spotify": "https://open.spotify.com/intl-pt/album/69xF8jTd0c4Zoo7DT3Rwrn"
+  },
+  {
+    "id": "welcome-to-my-world",
+    "category": "single",
+    "meta": "2023 • PRE-RELEASE",
+    "title": "WELCOME TO MY WORLD",
+    "cover": "./imagens/Aespa_-_Welcome_to_My_World.png",
+    "alt": "capa do single WELCOME TO MY WORLD",
+    "paragraphs": [
+      "\"Welcome to My World\" é uma música gravada pelo grupo feminino aespa com Naevis. Escrita por Ellie Suh, Hyun Ji-won e Danke, juntamente com Mich Hansen, Jacob \"Ubizz\" Uchorczak, Celine Svanbäck e Patrizia Helander, foi lançada como single de pré-lançamento do terceiro EP, My World, pela SM Entertainment em 02 de maio de 2023. [wikipedia]"
+    ],
+    "youtube": "https://www.youtube.com/watch?v=0xdB_vo4r2c",
+    "spotify": "https://open.spotify.com/intl-pt/track/6qVqWJxIpsabUKBILG7d6N"
+  },
+  {
+    "id": "girls",
+    "category": "album",
+    "meta": "2022 • MINI ALBUM",
+    "title": "GIRLS",
+    "cover": "./imagens/Aespa_-_Girls.png",
+    "alt": "capa do EP GIRLS",
+    "paragraphs": [
+      "Girls é o segundo mini album do aespa. O EP foi lançado pela SM Entertainment e Warner Records em 08 de julho de 2022. É composto por seis faixas e foi precedido pelo single promocional \"Illusion\", e dois singles oficiais: \"Life's Too Short\" (versão em inglês) e \"Girls\". A versão digital também adiciona os singles lançados anteriormente pelo grupo \"Black Mamba\", \"Forever\" e \"Dreams Come True\".",
+      "Girls foi um sucesso comercial e estreou em primeiro lugar na parada de álbuns Circle da Coreia do Sul, com 1.426.487 cópias vendidas na primeira semana de lançamento, marcando o segundo álbum número um do aespa na parada. Em setembro, o EP foi certificado como Million pela Korea Music Content Association (KMCA) por ultrapassar 1.000.000 de cópias vendidas. Vendendo mais de 1.610.000 unidades durante o período de pré-venda, também estreou em terceiro lugar na Billboard 200 com 56.000 unidades equivalentes a álbuns, tornando-se a segunda e mais alta entrada do grupo na parada. [wikipedia]"
+    ],
+    "youtube": "https://www.youtube.com/watch?v=dYRITmpFbJ4",
+    "spotify": "https://open.spotify.com/intl-pt/album/4w1dbvUy1crv0knXQvcSeY"
+  },
+  {
+    "id": "lifes-too-short",
+    "category": "single",
+    "meta": "2022 • SINGLE",
+    "title": "LIFE's TOO SHORT",
+    "cover": "./imagens/ab67616d0000b273eb9bc74e6ced59a2638898b0.jpg",
+    "alt": "capa do single LIFE'S TOO SHORT",
+    "paragraphs": [
+      "\"Life's Too Short\" é uma canção do grupo feminino aespa, lançada em 24 de junho de 2022 pela SM Entertainment e Warner Records, como single de pré-lançamento do segundo EP do grupo, Girls. A canção é a primeira do grupo totalmente gravada em inglês. Foi escrita por Uzoechi Emenike, Becky Hill e Sam Klempner e produzida por Klempner. \"Life's Too Short\" é uma canção pop de andamento médio, pop suave e pop chiclete, impulsionada por um riff de guitarra elétrica. É sobre permanecer fiel a si mesmo e fazer o que o faz feliz, não importa o que os outros tenham a dizer. [wikipedia]"
+    ],
+    "youtube": "https://www.youtube.com/watch?v=z2ZjutyxmjA",
+    "spotify": "https://open.spotify.com/intl-pt/track/2mgzUVvDpb1zMSB4glLQ6T"
+  },
+  {
+    "id": "dreams-come-true",
+    "category": "single",
+    "meta": "2021 • REMAKE",
+    "title": "DREAMS COME TRUE",
+    "cover": "./imagens/Aespa_-_Dreams_Come_True.png",
+    "alt": "capa do single DREAMS COME TRUE",
+    "paragraphs": [
+      "\"Dreams Come True\" é uma canção gravada pelo aespa. Originalmente gravada e lançada como single pelo S.E.S. em 1998, a canção foi regravada pelo Aespa e lançada pela SM Entertainment em 20 de dezembro de 2021, como parte do Projeto Remasterização da SM, e também como o single principal do álbum 2021 Winter SM Town: SMCU Express. A cantora sul-coreana, BoA, participou da produção, coreografia e visual da canção. Posteriormente, foi incluído no segundo extended play do grupo Girls, que foi lançado em 8 de julho de 2022. [wikipedia]"
+    ],
+    "youtube": "https://www.youtube.com/watch?v=H69tJmsgd9I",
+    "spotify": "https://open.spotify.com/intl-pt/track/6rVCUwfnuYTAsX4P9fIdIu"
+  },
+  {
+    "id": "savage",
+    "category": "album",
+    "meta": "2021 • MINI ALBUM",
+    "title": "SAVAGE",
+    "cover": "./imagens/Aespa_-_Savage.jpg",
+    "alt": "capa do EP SAVAGE",
+    "paragraphs": [
+      "\"Savage\" é o mini album de estreia do aespa. O EP foi lançado pela SM Entertainment em 5 de outubro de 2021 e está disponível em três versões diferentes: P.O.S, Synk Dive e Hallucination Quest. O mini-álbum de estreia do grupo apresenta seis canções, incluindo o single principal de mesmo nome. Um disco pop com elementos de dance-pop, hyperpop e electropop, entre outros. A produção do álbum foi realizada por uma ampla gama de produtores, incluindo Yoo Young-jin, Kenzie, Brandon Green, Marcus Lomax e Hayley Kiyoko, com o fundador da SM Entertainment Lee Soo-man servindo como produtor executivo do álbum. Liricamente, o álbum continua a expandir o universo virtual de aespa. [wikipedia]"
+    ],
+    "youtube": "https://www.youtube.com/watch?v=WPdWvnAAurg",
+    "spotify": "https://open.spotify.com/intl-pt/album/3vyyDkvYWC36DwgZCYd3Wu"
+  },
+  {
+    "id": "next-level",
+    "category": "single",
+    "meta": "2021 • SINGLE",
+    "title": "NEXT LEVEL",
+    "cover": "./imagens/Aespa_-_Next_Level.jpg",
+    "alt": "capa do single NEXT LEVEL",
+    "paragraphs": [
+      "\"Next Level\" é uma música gravada pelo girl group sul-coreano aespa, que refaz a música homônima de A$ton Wyld. Foi lançada digitalmente em 17 de maio de 2021 pela SM Entertainment. Composta por Yoo Young-jin, Adam McInnis, Mario Marchetti e Sophie Curtis, a faixa é descrita como uma música dance e hip hop com uma ponte animada de new jack swing. A música é uma continuação da história do grupo desde seu single de estreia, \"Black Mamba\", contando sua jornada no universo fictício de Kwangya em busca do \"mal\" mencionado anteriormente. [wikipedia]"
+    ],
+    "youtube": "https://www.youtube.com/watch?v=4TWR90KJl84",
+    "spotify": "https://open.spotify.com/intl-pt/track/2zrhoHlFKxFTRF5aMyxMoQ"
+  },
+  {
+    "id": "forever",
+    "category": "single",
+    "meta": "2021 • SINGLE",
+    "title": "FOREVER",
+    "cover": "./imagens/Aespa_-_Forever.png",
+    "alt": "capa do single FOREVER",
+    "paragraphs": [
+      "\"Forever\" é uma canção gravada pelo girl group sul-coreano aespa. Originalmente lançada como o segundo single digital do grupo em 5 de fevereiro de 2021, pela SM Entertainment, foi posteriormente incluído no segundo extended play do grupo Girls, lançado em 8 de julho de 2022. Uma regravação da canção de mesmo nome de Yoo Young-jin como parte do álbum natalino da SM Winter Vacation in SMTown.com em 2000, \"Forever\" é uma balada R&amp;B de ritmo médio com um som de guitarra acústica e letras calorosas que prometem para sempre um amado. [wikipedia]"
+    ],
+    "youtube": "https://www.youtube.com/watch?v=wog1R1d4zls",
+    "spotify": "https://open.spotify.com/intl-pt/track/26YNVqHuwAPeBVfDscTPds"
+  },
+  {
+    "id": "black-mamba",
+    "category": "single",
+    "meta": "2020 • DEBUT",
+    "title": "BLACK MAMBA",
+    "cover": "./imagens/Aespa_-_Black_Mamba.png",
+    "alt": "capa do single BLACK MAMBA",
+    "paragraphs": [
+      "\"Black Mamba\" é o single de estreia do girl group sul-coreano aespa. Originalmente lançada como single independente em 17 de novembro de 2020 pela SM Entertainment, a canção foi posteriormente incluída no segundo extended play do grupo, Girls, lançado em 08 de julho de 2022. A canção foi escrita e composta por Yoo Young-jin, enquanto também composta por Omega, Ella Isaacson, Gabriela Geneva (NIIVA), Jordan Reyes, Shaun Lopez e Scott Chesak. Musicalmente, \"Black Mamba\" foi descrita como uma faixa pop, electropop e dance-pop com um sintetizador exclusivo e som e baixo EDM combinados com um gancho viciante. A letra é sobre um ser chamado \"Black Mamba\" que não apenas interfere na conexão das membros e avatares, mas também ameaça o mundo delas e, como tal, é odiado pelos membros. [wikipedia]"
+    ],
+    "youtube": "https://www.youtube.com/watch?v=ZeerrnuLi5E",
+    "spotify": "https://open.spotify.com/intl-pt/track/1t2qYCAjUAoGfeFeoBlK51"
+  }
+]
