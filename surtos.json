@@ -45,18 +45,18 @@
     ]
   },
    {
-    "id": "058",
-    "oculto": true,
-    "data": "08.08.2026",
+    "id": "004",
+    "oculto": false,
+    "data": "22.12.2026",
     "ano": "2026",
-    "titulo": "EXEMPLO 005",
+    "titulo": ":: 004 - GIGA+ ::",
     "cor": "cyan",
-    "tags": ["#cidade", "#nostalgia"],
-    "resumo": "Trens silenciosos chegavam em plataformas cobertas por névoa lilás e luzes de neon difusas. Passageiros carregavam lanternas de papel que mudavam de cor conforme a proximidade dos trilhos. Tentei embarcar no trem número 7, mas os degraus eram feitos de água corrente...",
+    "tags": ["#golpe", "#desgosto","#susto"],
+    "resumo": "Um pequeno susto (lê-se desgosto) logo pela manhã, ninguém merece.",
     "textoCompleto": [
-      "Trens silenciosos deslizavam pelos trilhos e chegavam em plataformas cobertas por uma névoa azul-lilás espessa e luzes de neon difusas que zumbiam baixinho.",
-      "Os passageiros carregavam lanternas de papel que mudavam de cor conforme a proximidade dos trilhos — passando de azul frio para magenta vibrante quando uma composição se aproximava.",
-      "Tentei embarcar no trem número 7, mas os degraus eram feitos de água corrente congelada no tempo, e cada vagão parecia guardar uma sala de cinema antiga passando filmes em preto e branco."
+      "A conta de internet daqui de casa foi paga dia 04/12 - uma semana antes do vencimento - e a porcaria da fornecedora (é assim que chama?) enviou um aviso de corte antes das 07:00 da manhã...",
+      "Meu irmão precisou ir verificar naquele quiosque essa patifaria, mas disseram que era golpe. Então, vida que segue."
+      
     ]
   }
 ]
