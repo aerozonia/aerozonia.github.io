@@ -211,5 +211,30 @@
       { "nome": "Mia Lockwood", "nota": "Ex-melhor amiga e confidente na cena underground" },
       { "nome": "Houna Veil", "nota": "Acredita que Sienna, no fundo, ainda é uma boa garota" }
     ]
+  },
+  {
+    "id": "Vexa Bellamy",
+    "codigo": "OC_08",
+    "nome": "Vexa Bellamy",
+    "universo": "Kiro",
+    "papel": "Diretora da SKYLINE 00:00",
+    "idade": "26",
+    "altura": "1,68",
+    "aniversario": "04/11",
+    "pronomes": "Ela/Dela",
+    "avatar": "imagens/Vexa004.png",
+    "fullbody": "imagens/Vexa001.png",
+    "paleta": ["#D9D9D9", "#17161A", "#101C26", "#783543","#A3A0A4"],
+    "citacao": "“Manda quem pode, obedece quem tem juízo.”",
+    "sobre": "Vexa é de N-0xi. É a diretora da SKYLINE 00:00, os patrulheiros azuis, com base de trabalho em Aurelia. Vexa é uma mulher alienígena com aparência humana. É confiante, sedutora, autoritária, linda, inteligente, sarcástica e competente.\n\nPor ser de origem N-0xiana, Vexa tem aptidão para infiltração. Ascendeu rapidamente e é uma das diretoras mais jovens de Aurelia. Além disso, ela mantém um relacionamento secreto com Cyra devido à complicação hierárquica e pelas regras da organização. Vexa teme comprometer seu cargo, também precisa respeitar a autonomia de Cyra evitando assim que a relação delas seja confundida com favorecimento profissional.",
+    "curiosidades": [
+      "Adora o tom de pele azul dos Glacies, principalmente o de Cyra (por motivos óbvios);",
+      "Não consegue dormir bem desde que se instalou 100% em Aurelia."
+    ],
+    "vinculos": [
+      { "nome": "Cyra Vossari", "nota": "namorada ainda secreta e chefe" },
+      { "nome": "Lyra Vossari", "nota": "cunhada e chefe" }
+      
+    ]
   }
 ]
