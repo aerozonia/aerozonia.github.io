@@ -214,7 +214,7 @@
   },
   {
   "id": "Vexa Bellamy",
-  "codigo": "OC_08",
+  "codigo": "OC_09",
   "nome": "Vexa Bellamy",
   "universo": "Kiro",
   "papel": "Diretora da SKYLINE 00:00",
@@ -224,7 +224,7 @@
   "pronomes": "Ela/Dela",
   "avatar": "imagens/Vexa004.png",
   "fullbody": "imagens/Vexa001.png",
-  "paleta": ["#D9D9D9", "#17161A", "#101C26", "#783543", "#A3A0A4"],
+  "paleta": ["#141316", "#D2D3D6", "#8B8C90", "#8E2430", "#4A4B50"],
   "citacao": "“Manda quem pode, obedece quem tem juízo.”",
   "sobre": "Natural de N-0xi, Vexa comanda a SKYLINE 00:00 — os patrulheiros azuis sediados em Aurelia — com uma mistura afiada de inteligência, sarcasmo e autoridade natural. Embora tenha aparência humana, sua origem alienígena lhe garante um talento nato para a infiltração e um magnetismo difícil de ignorar; aos 26 anos, é a autoridade mais jovem já conhecida na galáxia de KIRO.\n\nPor trás da postura impecável de diretora, Vexa sustenta um romance secreto com Cyra Vossari sob o peso das regras da organização e do atrito hierárquico. Ela esconde o vínculo não só para proteger o próprio cargo, mas por respeito à autonomia de Cyra — evitando que qualquer mérito da parceira seja reduzido a boatos de favorecimento.",
   "curiosidades": [
@@ -234,6 +234,173 @@
   "vinculos": [
     { "nome": "Cyra Vossari", "nota": "namorada ainda secreta e chefe" },
     { "nome": "Lyra Vossari", "nota": "cunhada e chefe" }
+  ]
+},
+{
+  "id": "Cyra Vossari",
+  "codigo": "OC_10",
+  "nome": "Cyra Vossari",
+  "universo": "Kiro",
+  "papel": "Agente especial dos Patrulheiros Azuis",
+  "idade": "24",
+  "altura": "1,63",
+  "aniversario": "15/01",
+  "pronomes": "Ela/Dela",
+  "avatar": "imagens/Cyra004.png",
+  "fullbody": "imagens/Cyra001.png",
+  "paleta": ["#6EC4DF", "#17161B", "#2E2C36", "#C92A2A", "#9DC942"],
+  "citacao": "“Água mole em pedra dura tanto bate até que fura.”",
+  "sobre": "Nascida em Glacies, Cyra Vossari é o tipo de agente que suga as almas de todos os seres no ambiente (não literalmente, é claro). Analítica, reservada e dona de uma ironia discreta, ela entrou na inteligência para proteger seu mundo e acabou transferida aos Patrulheiros Azuis — onde ainda luta para ser vista por mérito próprio, e não apenas como metade das gêmeas.\n\nPor baixo do protocolo impecável, sustenta um romance proibido com a diretora Vexa Bellamy. O sigilo pesa não só pelas regras da organização, mas pelo medo constante de que o cargo da parceira apague o próprio esforço de Cyra.",
+  "curiosidades": [
+    "Tem audição sensível ao canto dos Cristalídeos;",
+    "Não consegue distinguir os Nivorins dos Frostelis;",
+    "Dorme melhor durante as tempestades magnéticas de Glacies."
+  ],
+  "vinculos": [
+    { "nome": "Lyra Vossari", "nota": "irmã gêmea" },
+    { "nome": "Vexa Bellamy", "nota": "romance secreto e superior direta" },
+    { "nome": "Rui", "nota": "colega de organização com interesse romântico não correspondido" }
+  ]
+},
+{
+  "id": "Lyra Vossari",
+  "codigo": "OC_11",
+  "nome": "Lyra Vossari",
+  "universo": "Kiro",
+  "papel": "Agente especial dos Patrulheiros Azuis",
+  "idade": "24",
+  "altura": "1,63",
+  "aniversario": "15/01",
+  "pronomes": "Ela/Dela",
+  "avatar": "imagens/Lyra004.png",
+  "fullbody": "imagens/Lyra001.png",
+  "paleta": ["#65B8D1", "#201D29", "#1B1A1F", "#B8242D", "#9DA3AD"],
+  "citacao": "“Quem não tem cão caça com gato.”",
+  "sobre": "Gêmea de Cyra, mas alérgica a qualquer manual, Lyra Vossari troca a burocracia dos Patrulheiros Azuis pelo improviso, pelo atrito e pela adrenalina das ruas de Aurelia. Entrou mais pela experiência de campo e pela vontade de devorar culturas do que por patriotismo, e vive questionando até onde vale abrir mão da própria liberdade.\n\nNa vida pessoal, a relação com Petrus entrega o respiro que falta à rigidez do comando — mesmo que ela resista a rótulos sérios enquanto ele tenta acompanhar o ritmo do furacão.",
+  "curiosidades": [
+    "Já tentou domesticar um Ravok e foi perseguida por três dias;",
+    "Tem rivalidade pessoal com os Krythos;",
+    "Identifica bebidas de outros planetas pelo cheiro."
+  ],
+  "vinculos": [
+    { "nome": "Cyra Vossari", "nota": "irmã gêmea" },
+    { "nome": "Petrus", "nota": "envolvimento amoroso / namorico" }
+  ]
+},
+{
+  "id": "Petrus",
+  "codigo": "OC_12",
+  "nome": "Petrus",
+  "universo": "Kiro",
+  "papel": "Agente dos Patrulheiros Azuis",
+  "idade": "25",
+  "altura": "1,81",
+  "aniversario": "19/12",
+  "pronomes": "Ele/Dele",
+  "avatar": "imagens/Petrus004.png",
+  "fullbody": "imagens/Petrus001.png",
+  "paleta": ["#5F9BE0", "#D5D0D8", "#18181D", "#6F4CA3", "#8E93A6"],
+  "citacao": "“Rir é o melhor remédio.”",
+  "sobre": "Natural de Glacies, Petrus é o desvio de rota mais carinhoso dos Patrulheiros Azuis: faz piada fora de hora, provoca sem maldade e quebra tensões com uma espontaneidade difícil de ignorar. Quando o cenário aperta, porém, ele abandona o deboche e mostra lealdade e responsabilidade de verdade.\n\nBissexual e envolvido com Lyra Vossari, ele funciona como o contraponto afetivo da dupla — topando as confusões dela com afeto, mesmo quando o fôlego não acompanha.",
+  "curiosidades": [
+    "Tem medo dos Aqualiths dos oceanos subterrâneos de Glacies;",
+    "Já ficou preso dentro de uma Flor de Varkun;",
+    "Dá nomes próprios aos pequenos Mivris que encontra em missão."
+  ],
+  "vinculos": [
+    { "nome": "Lyra Vossari", "nota": "envolvimento amoroso / namorico" }
+  ]
+},
+{
+  "id": "Rui",
+  "codigo": "OC_13",
+  "nome": "Rui",
+  "universo": "Kiro",
+  "papel": "Patrulheiro especial dos Patrulheiros Azuis",
+  "idade": "26",
+  "altura": "1,85",
+  "aniversario": "10/03",
+  "pronomes": "Ele/Dele",
+  "avatar": "imagens/Rui004.png",
+  "fullbody": "imagens/Rui001.png",
+  "paleta": ["#7FA6DC", "#19152B", "#5B3B8C", "#A7A2B8", "#3F5D99"],
+  "citacao": "“Devagar se vai ao longe.”",
+  "sobre": "Disciplinado, metódico e avesso a atalhos, Rui é o retrato de cartilha do patrulheiro especial de Glacies: prefere entregar resultado a discurso, segura a pressão em silêncio e não deixa o emocional sabotar a operação.\n\nO conflito mora no que ele não consegue calcular: o interesse romântico por Cyra Vossari esbarra numa distância educada e no fato de ele ignorar que ela não sente atração por homens — um impasse que cobra dignidade em cada turno.",
+  "curiosidades": [
+    "Tem medo de animais terrestres por achá-los estranhamente sem traços extraterrestres;",
+    "Não consegue comer pratos com Frutos de Zyrak;",
+    "Fica desconfortável perto dos Octavins."
+  ],
+  "vinculos": [
+    { "nome": "Cyra Vossari", "nota": "interesse romântico não correspondido" }
+  ]
+},
+{
+  "id": "Valentin Valois",
+  "codigo": "OC_13",
+  "nome": "Valentin Valois",
+  "universo": "Kiro",
+  "papel": "Atuação principal em Aurelia",
+  "idade": "30",
+  "altura": "1,70",
+  "aniversario": "05/08",
+  "pronomes": "Ele/Dele",
+  "avatar": "imagens/Valetin004.png",
+  "fullbody": "imagens/Valentin001.png",
+  "paleta": ["#EB5A9A", "#C4BFC7", "#19171C", "#E8C5BE", "#8C8591"],
+  "citacao": "“Cada macaco no seu galho.”",
+  "sobre": "Vindo de Luxúria, Valentin Valois transforma vaidade, teatro e cálculo em arma política. Elegante, narcisista e perigoso mesmo quando parece cômico, ele rejeitou o papel de vitrine da própria família para tentar erguer um império próprio.\n\nObcecado por controle estético e biológico, enxerga os fragmentos da tecnologia ancestral como atalho para reescrever corpos — e, por tabela, a hierarquia de quem manda em KIRO.",
+  "curiosidades": [
+    "Mantém uma coleção de Espelhos de Mirázia;",
+    "É alérgico ao pólen das Flores de Seraphis;",
+    "Não suporta o toque dos Gelatinos de Veyra."
+  ],
+  "vinculos": []
+},
+{
+  "id": "Pim",
+  "codigo": "OC_14",
+  "nome": "Pim",
+  "universo": "Kiro",
+  "papel": "Entidade ligada ao Vazio",
+  "idade": "",
+  "altura": "",
+  "aniversario": "",
+  "pronomes": "",
+  "avatar": "imagens/Pim003.png",
+  "fullbody": "imagens/Pim001.png",
+  "paleta": ["#121215", "#25252B", "#F2F2F5", "#7B7C85", "#09090B"],
+  "citacao": "“Quem tem boca vai a Roma.”",
+  "sobre": "Saído das névoas de Vaureth, Pim parece um erro de sintaxe da realidade: flutua em mortalha sombria, termina em fumaça e mistura humor péssimo com uma indiferença assustadora às regras de privacidade.\n\nNão é exatamente vilão, mas tampouco é seguro — e sua caçada pelos vestígios da tecnologia ancestral nasce da tentativa de reaver algo perdido quando sua dimensão foi apagada.",
+  "curiosidades": [
+    "Tem pavor dos Vultaris das cavernas de Vaureth;",
+    "Coleciona pedras Sussuritas;",
+    "Não atravessa as Névoas de Orvath sem flutuar de cabeça para baixo."
+  ],
+  "vinculos": []
+},
+{
+  "id": "Henrik Oswin Kord",
+  "codigo": "OC_15",
+  "nome": "Henrik Oswin Kord",
+  "universo": "Kiro",
+  "papel": "Diretor-geral dos Patrulheiros Azuis",
+  "idade": "60",
+  "altura": "1,96",
+  "aniversario": "01/04",
+  "pronomes": "Ele/Dele",
+  "avatar": "imagens/Henrik003.png",
+  "fullbody": "imagens/Henrik001.png",
+  "paleta": ["#1D2754", "#9EA0A6", "#E6E7EB", "#14151C", "#6E4726"],
+  "citacao": "“Casa de ferreiro, espeto de pau.”",
+  "sobre": "Aos 60 anos, Henrik Oswin Kord ocupa o topo dos Patrulheiros Azuis como um entrave ambulante: irônico, insuportável e agarrado ao cargo com unhas e dentes. Conservador e misógino, ele adia a própria aposentadoria sem disfarçar o prazer em bloquear a ascensão de Vexa Bellamy antes dos 30 — o que basta para garantir o ódio mútuo e o atrito constante no comando.\n\nQuase nada se sabe sobre seu planeta de origem ou seu passado, exceto que o mundo natal deles foi destruído e que sua mãe idosa e sua irmã mais nova, curandeira, seguem exiladas em um destino mantido em sigilo absoluto. Enquanto isso, ele atravessa os corredores da cúpula colecionando qualquer dose que imite álcool terrestre.",
+  "curiosidades": [
+    "Tosse e cospe bastante;",
+    "Tem chulé forte;",
+    "Odeia seres humanos."
+  ],
+  "vinculos": [
+    { "nome": "Vexa Bellamy", "nota": "subordinada direta e rival declarada no comando" }
   ]
 }
 ]
