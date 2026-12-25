@@ -347,6 +347,8 @@ nav a:hover{
 }
 .post-com-imagem .post-text {
   flex: 1;
+  min-width: 0;
+  overflow-wrap: break-word;
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
@@ -371,6 +373,9 @@ nav a:hover{
   overflow: hidden;
   position: relative;
   transition: max-height .4s ease;
+}
+.post-com-imagem .texto-reduzido {
+  max-height: 150px;
 }
 .post .texto-reduzido::after {
   content: "";
