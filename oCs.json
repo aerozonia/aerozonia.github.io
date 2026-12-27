@@ -250,11 +250,12 @@
   "fullbody": "imagens/Cyra001.png",
   "paleta": ["#6EC4DF", "#17161B", "#2E2C36", "#C92A2A", "#9DC942"],
   "citacao": "“A cada um o que é seu.”",
-  "sobre": "Nascida em Glacies, Cyra Vossari é o tipo de agente que suga as almas de todos os seres no ambiente (não literalmente, é claro). Analítica, reservada e dona de uma ironia discreta, ela entrou na inteligência para proteger seu mundo e acabou transferida aos Patrulheiros Azuis — onde ainda luta para ser vista por mérito próprio, e não apenas como metade das gêmeas.\n\nPor baixo do protocolo impecável, sustenta um romance proibido com a diretora Vexa Bellamy. O sigilo pesa não só pelas regras da organização, mas pelo medo constante de que o cargo da parceira apague o próprio esforço de Cyra.",
+  "sobre": "Nascida em Glacies, Cyra Vossari é o tipo de agente que suga as almas de todos os seres no ambiente (não literalmente, é claro). Analítica, reservada e dona de uma ironia discreta, ela entrou na inteligência para proteger seu mundo e acabou transferida aos Patrulheiros Azuis — onde ainda luta para ser vista por mérito próprio.\n\nPor baixo do protocolo impecável, sustenta um romance proibido com a diretora Vexa Bellamy. O sigilo pesa não só pelas regras da organização, mas pelo medo constante de que o cargo da parceira apague seus esforços.",
   "curiosidades": [
     "Tem audição sensível ao canto dos Cristalídeos;",
     "Não consegue distinguir os Nivorins dos Frostelis;",
-    "Dorme melhor durante as tempestades magnéticas de Glacies."
+    "Dorme melhor durante as tempestades magnéticas de Glacies.",
+    "Ganhou de presente um ursinho verde neon de Vexa e o batizou de Chern."
   ],
   "vinculos": [
     { "nome": "Lyra Vossari", "nota": "irmã gêmea" },
@@ -276,7 +277,7 @@
   "fullbody": "imagens/Lyra001.png",
   "paleta": ["#65B8D1", "#201D29", "#1B1A1F", "#B8242D", "#9DA3AD"],
   "citacao": "“Quem não tem cão caça com gato.”",
-  "sobre": "Gêmea de Cyra, mas alérgica a qualquer manual, Lyra Vossari troca a burocracia dos Patrulheiros Azuis pelo improviso, pelo atrito e pela adrenalina das ruas de Aurelia. Entrou mais pela experiência de campo e pela vontade de devorar culturas do que por patriotismo, e vive questionando até onde vale abrir mão da própria liberdade.\n\nNa vida pessoal, a relação com Petrus entrega o respiro que falta à rigidez do comando — mesmo que ela resista a rótulos sérios enquanto ele tenta acompanhar o ritmo do furacão.",
+  "sobre": "Gêmea de Cyra, mas alérgica a qualquer manual, Lyra Vossari troca a burocracia dos Patrulheiros Azuis pelo improviso, pelo atrito e pela adrenalina das ruas de Aurelia. Entrou mais pela experiência de campo e pela vontade de devorar culturas do que por patriotismo, e vive questionando até onde vale abrir mão da própria liberdade.\n\nNa vida pessoal, a relação com Petrus entrega o respiro que falta à rigidez do comando — mesmo que ela resista a rótulos sérios enquanto ele tenta acompanhar o ritmo desse furacão.",
   "curiosidades": [
     "Já tentou domesticar um Ravok e foi perseguida por três dias;",
     "Tem rivalidade pessoal com os Krythos;",
@@ -323,7 +324,7 @@
   "pronomes": "Ele/Dele",
   "avatar": "imagens/Rui004.png",
   "fullbody": "imagens/Rui001.png",
-  "paleta": ["#7FA6DC", "#19152B", "#5B3B8C", "#A7A2B8", "#3F5D99"],
+  "paleta": ["#8F0B22", "#A8121E", "#B7C4E6", "#A33D8B", "#3F5D99","#130B1F"],
   "citacao": "“Devagar se vai ao longe.”",
   "sobre": "Disciplinado, metódico e avesso a atalhos, Rui é o retrato de cartilha do patrulheiro especial de Glacies: prefere entregar resultado a discurso, segura a pressão em silêncio e não deixa o emocional sabotar a operação.\n\nO conflito mora no que ele não consegue calcular: o interesse romântico por Cyra Vossari esbarra numa distância educada e no fato de ele ignorar que ela não sente atração por homens — um impasse que cobra dignidade em cada turno.",
   "curiosidades": [
