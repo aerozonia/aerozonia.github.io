@@ -130,5 +130,13 @@
   {
     "src": "./imgGaleria/KIRO001.png",
     "alt": "Cyra x Vexa // Lyra x Petrus"
+  }, 
+  {
+    "src": "./imgGaleria/KIRO_CYRA.png",
+    "alt": "Cyra Vossari"
+  },
+  {
+    "src": "./imgGaleria/KIRO_LYRA.png",
+    "alt": "Lyra Vossari"
   }
 ]
