@@ -27,7 +27,7 @@
 
       <p class="site-subtitle">
         mural de reclamações, irritações e miudezas que ninguém pediu<br>
-        - status: <span class="status-online">ativo</span> [entries_loaded: <span id="total-entries-header">0</span>]
+- status: <span class="status-online">ativo</span> [entries_loaded: <span id="total-entries-header">0</span>]
       </p>
 
       <nav class="top-nav-bar" aria-label="Navegação principal">
@@ -123,6 +123,15 @@
     const modalTags = document.getElementById('modal-tags');
     const modalBody = document.getElementById('modal-body');
     const modalCloseBtn = document.getElementById('modal-close');
+
+    function formatarTexto(texto) {
+      return String(texto)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/==(.*?)==/g, '<mark>$1</mark>')
+        .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+    }
 
     async function carregarSurtos() {
       try {
@@ -249,7 +258,7 @@
               ${tagsTexto ? `<span class="meta-tags">• ${tagsTexto}</span>` : ''}
             </div>
             <h2 class="dream-title">${item.titulo || 'Sem título'}</h2>
-            <p class="dream-excerpt">${item.resumo || ''}</p>
+            <p class="dream-excerpt">${formatarTexto(item.resumo || '')}</p>
           </div>
 
           <div class="dream-card-footer">
@@ -282,7 +291,7 @@
 
       paragrafos.forEach((paragrafo) => {
         const p = document.createElement('p');
-        p.textContent = paragrafo;
+        p.innerHTML = formatarTexto(paragrafo);
         modalBody.appendChild(p);
       });
 
