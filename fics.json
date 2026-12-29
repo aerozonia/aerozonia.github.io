@@ -2,8 +2,8 @@
   "atualizado": "Dez 2026",
   "progresso": [
     {
-      "titulo": "SKYLINE 00:00 — Cap. 04",
-      "percent": 50,
+      "titulo": "ʟᴏᴠᴇ ʏᴏᴜ ᴛɪʟʟ ᴋɪɴɢᴅᴏᴍ ᴄᴏᴍᴇ",
+      "percent": 75,
       "visivel": true
     },
     {
@@ -18,10 +18,10 @@
     }
   ],
   "plataformas": [
-    { "nome": "Spirit Fanfics", "url": "https://www.spiritfanfiction.com/" },
-    { "nome": "AO3", "url": "https://archiveofourown.org/" },
-    { "nome": "Quotev", "url": "https://www.quotev.com/" },
-    { "nome": "Fanficando", "url": "https://fanficando.com/" }
+    {
+      "nome": "SPIRIT FANFICS",
+      "url": "https://www.spiritfanfiction.com/perfil/803d57e16dbb4b49b96a8017dbf85f"
+    }
   ],
   "historias": [
     {
@@ -39,8 +39,8 @@
       "sinopse": "Uma realidade fraturada onde o som dita as regras do Kwangya. Quando o silêncio se torna a maior ameaça, quatro caminhos se cruzam em uma dissonância perfeita.",
       "links": {
         "site": "",
-        "spirit": "https://www.spiritfanfiction.com/",
-        "ao3": "https://archiveofourown.org/",
+        "spirit": "https://www.spiritfanfiction.com/perfil/803d57e16dbb4b49b96a8017dbf85f",
+        "ao3": "",
         "pdf": ""
       }
     },
@@ -59,27 +59,25 @@
       "sinopse": "No coração de Kiron, o projeto SKYLINE começa a dar sinais de colapso. O que acontece quando os segredos dos Patrulheiros Azuis colidem com o sistema central?",
       "links": {
         "site": "",
-        "spirit": "https://www.spiritfanfiction.com/",
-        "quotev": "https://www.quotev.com/"
+        "spirit": "https://www.spiritfanfiction.com/perfil/803d57e16dbb4b49b96a8017dbf85f"
       }
     },
     {
-      "id": "synk-error",
+      "id": "love-you-till-kingdom-come",
       "visivel": true,
-      "titulo": "SYNK: ERROR",
+      "titulo": "ʟᴏᴠᴇ ʏᴏᴜ ᴛɪʟʟ ᴋɪɴɢᴅᴏᴍ ᴄᴏᴍᴇ",
       "categoria": "aespa",
       "fandom": "aespa",
       "tags": ["Kwangya Lore", "Sci-Fi"],
-      "status": "Concluída",
-      "tipo": "Oneshot",
-      "capitulos": 1,
-      "palavras": "4.2k",
-      "capa": "",
-      "sinopse": "Um erro crítico no sinal do SYNK coloca a conexão em colapso. O que restará quando a realidade digital se desconectar por completo?",
+      "status": "em andamento",
+      "tipo": "Longfic",
+      "capitulos": 12,
+      "palavras": "83.675",
+      "capa": "imagens/love-you-till-kingdom-come-24199960-081220261237.png",
+      "sinopse": "Há dois meses, a mão da princesa Kim Minjeong de Seolwon foi prometida ao príncipe Yu Seunghan de Kwangya na tentativa definitiva de selar a paz entre os reinos. E para diminuir o estranhamento entre os dois, o rei de Seolwon concorda em enviar a filha para uma temporada em Kwangya, já que após o casamento esse será seu novo lar. No entanto, a irmã de Seunghan, a princesa Jimin - ou Karina II - acaba chamando a atenção de Minjeong por diversos motivos, sendo os principais deles sua arrogância e presunção, o que tornará sua estadia ali uma espécie de inferno astral, ainda mais quando ela perceber que a companhia de sua cunhada está se mostrando mais agradável que a de seu futuro marido.",
       "links": {
         "site": "",
-        "spirit": "https://www.spiritfanfiction.com/",
-        "ao3": "https://archiveofourown.org/"
+        "spirit": "https://www.spiritfanfiction.com/historia/love-you-till-kingdom-come-24199960"
       }
     },
     {
@@ -97,7 +95,7 @@
       "sinopse": "O peso de uma herança arruinada. Nos limites de Arkania, os remanescentes tentam resgatar a verdade.",
       "links": {
         "site": "",
-        "spirit": "https://www.spiritfanfiction.com/"
+        "spirit": "https://www.spiritfanfiction.com/perfil/803d57e16dbb4b49b96a8017dbf85f"
       }
     }
   ]

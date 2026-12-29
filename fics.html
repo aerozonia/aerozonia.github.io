@@ -9,6 +9,9 @@
   <meta name="theme-color" content="#0a0e1a">
   <link rel="stylesheet" href="fics.css">
   <link rel="shortcut icon" href="./imagens/favicon.png" type="image/x-icon">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800&family=Rajdhani:wght@500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 </head>
 <body>
   <div class="page-wrapper">
@@ -70,9 +73,9 @@
           <div class="platform-grid" id="platform-links">
             <a href="https://www.spiritfanfiction.com/perfil/803d57e16dbb4b49b96a8017dbf85f" target="_blank" rel="noopener" class="platform-btn">SPIRIT FANFICS</a>
             <a href="#" target="_blank" rel="noopener" class="platform-btn">QUOTEV</a>
-            <a href="#" target="_blank" rel="noopener" class="platform-btn">Fanficando</a>
+            <a href="#" target="_blank" rel="noopener" class="platform-btn">FANFICANDO</a>
           </div>
-          <p class="panel-note">Também hospedado em redes externas. Escolha onde prefere ler!</p>
+          
         </section>
 
       </aside>
@@ -92,8 +95,9 @@
 
     <!-- Rodapé -->
     <footer class="site-footer">
-      <p>aerozonia 00:00 - Todos os direitos reservados</p>
       <a href="index.html" class="back-link">← Voltar</a>
+      <p>aerozonia 00:00 - Todos os direitos reservados</p>
+      
     </footer>
 
   </div>
@@ -159,7 +163,7 @@
       const container = document.getElementById('platform-links');
       container.innerHTML = platforms.map(p => `
         <a href="${escapeHtml(p.url)}" target="_blank" rel="noopener" class="platform-btn">
-          ${escapeHtml(p.nome)}
+          ${escapeHtml(p.nome).toUpperCase()}
         </a>
       `).join('');
     }
@@ -221,7 +225,10 @@
             <div class="story-body">
               <h3 class="story-title">${escapeHtml(story.titulo)}</h3>
               <p class="story-meta">${escapeHtml(metaParts.join(' • '))}</p>
-              <p class="story-synopsis">${escapeHtml(story.sinopse)}</p>
+              <div class="story-synopsis-wrap">
+                <p class="story-synopsis">${escapeHtml(story.sinopse)}</p>
+                <button type="button" class="synopsis-toggle" aria-expanded="false">Leia mais</button>
+              </div>
               <div class="story-actions">
                 ${buttonsHtml}
               </div>
@@ -256,6 +263,18 @@
         btn.classList.add('active');
         applyFilter(btn.dataset.filter);
       });
+    });
+
+    document.getElementById('stories-grid').addEventListener('click', event => {
+      const btn = event.target.closest('.synopsis-toggle');
+      if (!btn) return;
+
+      const synopsis = btn.previousElementSibling;
+      if (!synopsis) return;
+
+      const isExpanded = synopsis.classList.toggle('expanded');
+      btn.setAttribute('aria-expanded', String(isExpanded));
+      btn.textContent = isExpanded ? 'Mostrar menos' : 'Leia mais';
     });
 
     fetch('fics.json', { cache: 'no-store' })
