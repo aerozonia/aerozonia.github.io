@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CODEX • Histórias & Fanfiction</title>
+  <meta property="og:title" content="AEROZONIA // CODEX • Histórias & Fanfiction">
+  <meta property="og:description" content="Arquivo pessoal de escrita — fanfics do aespa, universos originais e OCs.">
+  <meta name="theme-color" content="#0a0e1a">
+  <link rel="stylesheet" href="fics.css">
+  <link rel="shortcut icon" href="./imagens/favicon.png" type="image/x-icon">
+</head>
+<body>
+  <div class="page-wrapper">
+
+    <!-- Header -->
+    <header class="site-header">
+      <div class="header-inner">
+        <h1><span class="sparkle">✦</span> AEROZONIA // CODEX • HISTÓRIAS &amp; FANFICTION <span class="sparkle">✦</span></h1>
+        <p class="subtitle">arquivo pessoal de escrita — fanfics do aespa, universos originais e ocs</p>
+      </div>
+    </header>
+
+    <!-- Navegação -->
+    <nav class="main-nav" aria-label="Navegação principal">
+      <a href="main.html" class="nav-btn active">MAIN ★</a>
+      <a href="aeroblog.html" class="nav-btn">BLOG</a>
+      <a href="ocs.html" class="nav-btn">OCS</a>
+      <a href="aerosound.html" class="nav-btn">AEROSOUND</a>
+      <a href="galeria.html" class="nav-btn">GALERIA</a>
+      <a href="surtos.html" class="nav-btn">SURTOS</a>
+      <a href="creditos.html" class="nav-btn">CREDITOS</a>
+    </nav>
+
+    <!-- Barra de status -->
+    <div class="status-bar" id="status-bar">
+      Status: Escrevendo • Histórias: <span id="total-count">0</span> • Atualizado: <span id="last-update">Dez 2026</span>
+    </div>
+
+    <!-- Layout principal -->
+    <main class="codex-layout">
+
+      <!-- Sidebar esquerda -->
+      <aside class="sidebar">
+
+        <!-- Filtros -->
+        <section class="panel">
+          <h2 class="panel-title">FILTROS / CATEGORIAS</h2>
+          <ul class="filter-list" id="filter-list">
+            <li><button type="button" class="filter-btn active" data-filter="all">★ Todas as Histórias <span id="count-all">(0)</span></button></li>
+            <li><button type="button" class="filter-btn" data-filter="aespa">✦ aespa Fanfics <span id="count-aespa">(0)</span></button></li>
+            <li><button type="button" class="filter-btn" data-filter="originais">◇ Universos Originais / OCs <span id="count-originais">(0)</span></button></li>
+            <li><button type="button" class="filter-btn" data-filter="concluida">✓ Concluídas</button></li>
+            <li><button type="button" class="filter-btn" data-filter="andamento">✦ Em Andamento</button></li>
+            <li><button type="button" class="filter-btn" data-filter="oneshot">✦ Oneshot / Drabbles</button></li>
+          </ul>
+        </section>
+
+        <!-- Progresso -->
+        <section class="panel">
+          <h2 class="panel-title">PROGRESSO &amp; STATUS</h2>
+          <div id="progress-container" class="progress-list">
+            <p class="empty-msg">Carregando progresso...</p>
+          </div>
+        </section>
+
+        <!-- Plataformas externas -->
+        <section class="panel">
+          <h2 class="panel-title">PLATAFORMAS EXTERNAS</h2>
+          <div class="platform-grid" id="platform-links">
+            <a href="https://www.spiritfanfiction.com/perfil/803d57e16dbb4b49b96a8017dbf85f" target="_blank" rel="noopener" class="platform-btn">SPIRIT FANFICS</a>
+            <a href="#" target="_blank" rel="noopener" class="platform-btn">QUOTEV</a>
+            <a href="#" target="_blank" rel="noopener" class="platform-btn">Fanficando</a>
+          </div>
+          <p class="panel-note">Também hospedado em redes externas. Escolha onde prefere ler!</p>
+        </section>
+
+      </aside>
+
+      <!-- Catálogo de histórias -->
+      <section class="catalog-section">
+        <div class="catalog-header">
+          <h2 class="section-title">CATÁLOGO DE HISTÓRIAS // ARCHIVE</h2>
+        </div>
+
+        <div class="stories-grid" id="stories-grid">
+          <p class="empty-msg">Carregando histórias...</p>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Rodapé -->
+    <footer class="site-footer">
+      <p>aerozonia 00:00 - Todos os direitos reservados</p>
+      <a href="index.html" class="back-link">← Voltar</a>
+    </footer>
+
+  </div>
+
+  <!-- JavaScript embutido -->
+  <script>
+    let allStories = [];
+
+    function normalizeText(text) {
+      return (text || '')
+        .toString()
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '');
+    }
+
+    function escapeHtml(str) {
+      return (str || '').toString()
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function isItemVisible(item) {
+      if (!item || typeof item !== 'object') return false;
+      if (item.oculto === true || normalizeText(item.oculto) === 'true') return false;
+      if (item.visivel === false || normalizeText(item.visivel) === 'false') return false;
+      return true;
+    }
+
+    function renderProgress(items) {
+      const container = document.getElementById('progress-container');
+      const panel = container ? container.closest('.panel') : null;
+      const visibleItems = Array.isArray(items) ? items.filter(isItemVisible) : [];
+
+      if (!visibleItems.length) {
+        if (panel) panel.style.display = 'none';
+        container.innerHTML = '';
+        return;
+      }
+
+      if (panel) panel.style.display = '';
+      container.innerHTML = visibleItems.map(item => {
+        const pct = Math.max(0, Math.min(100, Number(item.percent) || 0));
+        return `
+          <div class="progress-item">
+            <div class="progress-label">
+              <span>${escapeHtml(item.titulo)}</span>
+              <span class="progress-pct">${pct}%</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" style="width: ${pct}%;"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderPlatforms(platforms) {
+      if (!platforms || !platforms.length) return;
+      const container = document.getElementById('platform-links');
+      container.innerHTML = platforms.map(p => `
+        <a href="${escapeHtml(p.url)}" target="_blank" rel="noopener" class="platform-btn">
+          ${escapeHtml(p.nome)}
+        </a>
+      `).join('');
+    }
+
+    function updateCounts(stories) {
+      const total = stories.length;
+      const aespaCount = stories.filter(s => normalizeText(s.categoria) === 'aespa').length;
+      const originaisCount = stories.filter(s => normalizeText(s.categoria) === 'originais').length;
+
+      document.getElementById('total-count').textContent = total;
+      document.getElementById('count-all').textContent = `(${total})`;
+      document.getElementById('count-aespa').textContent = `(${aespaCount})`;
+      document.getElementById('count-originais').textContent = `(${originaisCount})`;
+    }
+
+    function renderStories(stories) {
+      const grid = document.getElementById('stories-grid');
+      if (!stories.length) {
+        grid.innerHTML = '<p class="empty-msg">Nenhuma história encontrada nessa categoria.</p>';
+        return;
+      }
+
+      const linkLabels = {
+        site: 'Ler no Site',
+        spirit: 'Ler no Spirit',
+        ao3: 'AO3',
+        quotev: 'Quotev',
+        fanficando: 'Fanficando',
+        pdf: 'PDF'
+      };
+
+      grid.innerHTML = stories.map(story => {
+        const metaParts = [
+          story.fandom,
+          Array.isArray(story.tags) ? story.tags.join(' / ') : '',
+          story.status,
+          story.capitulos ? `${story.capitulos} ${story.capitulos === 1 ? 'Capítulo' : 'Capítulos'}` : '',
+          story.palavras ? `${story.palavras} palavras` : ''
+        ].filter(Boolean);
+
+        const buttonsHtml = Object.entries(story.links || {})
+          .filter(([, url]) => url && url.trim() !== '')
+          .map(([key, url]) => {
+            const label = linkLabels[key] || key.toUpperCase();
+            const isInternal = key === 'site';
+            const attrs = isInternal ? '' : 'target="_blank" rel="noopener"';
+            const btnClass = isInternal ? 'story-btn primary' : 'story-btn';
+            return `<a href="${escapeHtml(url)}" ${attrs} class="${btnClass}">✦ ${escapeHtml(label)}</a>`;
+          }).join('');
+
+        return `
+          <article class="story-card">
+            <div class="story-cover">
+              ${story.capa
+                ? `<img src="${escapeHtml(story.capa)}" alt="Capa de ${escapeHtml(story.titulo)}" loading="lazy">`
+                : `<div class="cover-placeholder">${escapeHtml(story.titulo)}</div>`
+              }
+            </div>
+            <div class="story-body">
+              <h3 class="story-title">${escapeHtml(story.titulo)}</h3>
+              <p class="story-meta">${escapeHtml(metaParts.join(' • '))}</p>
+              <p class="story-synopsis">${escapeHtml(story.sinopse)}</p>
+              <div class="story-actions">
+                ${buttonsHtml}
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function applyFilter(filterKey) {
+      let filtered = allStories;
+
+      if (filterKey === 'aespa' || filterKey === 'originais') {
+        filtered = allStories.filter(s => normalizeText(s.categoria) === filterKey);
+      } else if (filterKey === 'concluida') {
+        filtered = allStories.filter(s => normalizeText(s.status).includes('concluid'));
+      } else if (filterKey === 'andamento') {
+        filtered = allStories.filter(s => normalizeText(s.status).includes('andamento'));
+      } else if (filterKey === 'oneshot') {
+        filtered = allStories.filter(s =>
+          normalizeText(s.tipo).includes('oneshot') ||
+          normalizeText(s.tipo).includes('drabble')
+        );
+      }
+
+      renderStories(filtered);
+    }
+
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        applyFilter(btn.dataset.filter);
+      });
+    });
+
+    fetch('fics.json', { cache: 'no-store' })
+      .then(res => {
+        if (!res.ok) throw new Error('Erro ao carregar fics.json');
+        return res.json();
+      })
+      .then(data => {
+        if (data.atualizado) {
+          document.getElementById('last-update').textContent = data.atualizado;
+        }
+        const rawStories = Array.isArray(data.historias) ? data.historias : [];
+        allStories = rawStories.filter(isItemVisible);
+        updateCounts(allStories);
+        renderProgress(data.progresso || []);
+        renderPlatforms(data.plataformas || []);
+        renderStories(allStories);
+      })
+      .catch(err => {
+        console.error(err);
+        document.getElementById('stories-grid').innerHTML =
+          '<p class="empty-msg">Não foi possível carregar o fics.json. Verifique se os arquivos estão na mesma pasta.</p>';
+      });
+  </script>
+</body>
+</html>

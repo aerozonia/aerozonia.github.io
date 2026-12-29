@@ -1,0 +1,104 @@
+{
+  "atualizado": "Dez 2026",
+  "progresso": [
+    {
+      "titulo": "SKYLINE 00:00 — Cap. 04",
+      "percent": 50,
+      "visivel": true
+    },
+    {
+      "titulo": "Dissonância Perfeita — Releitura",
+      "percent": 100,
+      "visivel": false
+    },
+    {
+      "titulo": "Nova Oneshot (aespa) — Rascunho",
+      "percent": 25,
+      "visivel": false
+    }
+  ],
+  "plataformas": [
+    { "nome": "Spirit Fanfics", "url": "https://www.spiritfanfiction.com/" },
+    { "nome": "AO3", "url": "https://archiveofourown.org/" },
+    { "nome": "Quotev", "url": "https://www.quotev.com/" },
+    { "nome": "Fanficando", "url": "https://fanficando.com/" }
+  ],
+  "historias": [
+    {
+      "id": "dissonancia-perfeita",
+      "visivel": false,
+      "titulo": "DISSONÂNCIA PERFEITA",
+      "categoria": "aespa",
+      "fandom": "aespa",
+      "tags": ["Sci-Fi", "Cyberpunk AU"],
+      "status": "Concluída",
+      "tipo": "Longfic",
+      "capitulos": 12,
+      "palavras": "45k",
+      "capa": "",
+      "sinopse": "Uma realidade fraturada onde o som dita as regras do Kwangya. Quando o silêncio se torna a maior ameaça, quatro caminhos se cruzam em uma dissonância perfeita.",
+      "links": {
+        "site": "",
+        "spirit": "https://www.spiritfanfiction.com/",
+        "ao3": "https://archiveofourown.org/",
+        "pdf": ""
+      }
+    },
+    {
+      "id": "skyline-0000",
+      "visivel": false,
+      "titulo": "SKYLINE 00:00 (Arco I: Kiron)",
+      "categoria": "originais",
+      "fandom": "Original OCs",
+      "tags": ["Cyberpunk", "Sci-Fi"],
+      "status": "Em Andamento",
+      "tipo": "Longfic",
+      "capitulos": 5,
+      "palavras": "18k",
+      "capa": "",
+      "sinopse": "No coração de Kiron, o projeto SKYLINE começa a dar sinais de colapso. O que acontece quando os segredos dos Patrulheiros Azuis colidem com o sistema central?",
+      "links": {
+        "site": "",
+        "spirit": "https://www.spiritfanfiction.com/",
+        "quotev": "https://www.quotev.com/"
+      }
+    },
+    {
+      "id": "synk-error",
+      "visivel": true,
+      "titulo": "SYNK: ERROR",
+      "categoria": "aespa",
+      "fandom": "aespa",
+      "tags": ["Kwangya Lore", "Sci-Fi"],
+      "status": "Concluída",
+      "tipo": "Oneshot",
+      "capitulos": 1,
+      "palavras": "4.2k",
+      "capa": "",
+      "sinopse": "Um erro crítico no sinal do SYNK coloca a conexão em colapso. O que restará quando a realidade digital se desconectar por completo?",
+      "links": {
+        "site": "",
+        "spirit": "https://www.spiritfanfiction.com/",
+        "ao3": "https://archiveofourown.org/"
+      }
+    },
+    {
+      "id": "arkania-revelacoes",
+      "visivel": false,
+      "titulo": "ARKANIA: REVELAÇÕES",
+      "categoria": "originais",
+      "fandom": "Original OCs",
+      "tags": ["Dark Fantasy", "Sci-Fi"],
+      "status": "Em Hiato",
+      "tipo": "Longfic",
+      "capitulos": 8,
+      "palavras": "22k",
+      "capa": "",
+      "sinopse": "O peso de uma herança arruinada. Nos limites de Arkania, os remanescentes tentam resgatar a verdade.",
+      "links": {
+        "site": "",
+        "spirit": "https://www.spiritfanfiction.com/"
+      }
+    }
+  ]
+}
