@@ -1,0 +1,39 @@
+[
+  {
+    "data": "01.01.2027",
+    "titulo": "entrada 01 // sinal_kwangya",
+    "aberta": false,
+    "oculto": false,
+    "estilo": "padrao",
+    "conteudo": [
+      "Aqui estarei dando meus pitacos sobre o aespa que não quero compartilhar com a gentalha hater que brota no twitter, cruzes. Provavelmente serei bem mais ativa por aqui assim que o aespa retomar a tour dia 14.01.2027 e também durante os comebacks.",
+      "MAS devo voltar para comentar sobre outras coisas que causariam confusão se eu dissesse na pocilga do Elon Musk, pois tem uma galera que é muito emocionada e histérica, não aceitam a realidade como ela é em muitos casos dentro do mundinho kpop."
+    ]
+  },
+  {
+    "data": "01.01.2027",
+    "titulo": "entrada 01 // sinal_kwangya",
+    "aberta": false,
+    "oculto": true,
+    "estilo": "padrao",
+    "conteudo": [
+      "Aqui estarei dando meus pitacos sobre o aespa que não quero compartilhar com a gentalha hater que brota no twitter, cruxes.",
+      "Segundo parágrafo aqui.",
+      "Terceiro parágrafo aqui."
+    ]
+  },
+  {
+    "data": "00.00.0000",
+    "titulo": "rascunho 02",
+    "oculto": true,
+    "estilo": "mono",
+    "conteudo": ""
+  },
+  {
+    "data": "00.00.0000",
+    "titulo": "rascunho 03",
+    "oculto": true,
+    "estilo": "morse",
+    "conteudo": ""
+  }
+]

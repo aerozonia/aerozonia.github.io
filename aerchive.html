@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ærchive — aerozonia</title>
+  <link rel="stylesheet" href="style3.css" />
+  <link rel="shortcut icon" href="imagens/favicon.png" type="image/x-icon">
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow" aria-hidden="true"></div>
+  <div class="bg-scanlines" aria-hidden="true"></div>
+
+  <!-- æ gigante ao fundo (flutua suavemente, sem girar) -->
+  <div class="bg-ae-watermark" aria-hidden="true">æ</div>
+
+  <!-- Trilhos laterais (desktop) -->
+  <div class="side-rail left-rail" aria-hidden="true">
+    <span>SYNK // KWANGYA // FLAT</span>
+  </div>
+  <div class="side-rail right-rail" aria-hidden="true">
+    <span>æ-ARCHIVE // 00:00</span>
+  </div>
+
+  <!-- Faixa ticker superior -->
+  <div class="ticker-bar" aria-hidden="true">
+    <div class="ticker-track">
+      <span>æ SYNK DIVE PROTOCOL ACTIVE</span>
+      <span>//</span>
+      <span>æ-MEMORY VAULT</span>
+      <span>//</span>
+      <span>SECTOR_04-FLAT</span>
+      <span>//</span>
+      <span>RESONANCE 94.2Hz</span>
+      <span>//</span>
+      <span>MY ACCESS ONLY</span>
+      <span>//</span>
+      <span>æ SYNK DIVE PROTOCOL ACTIVE</span>
+      <span>//</span>
+      <span>æ-MEMORY VAULT</span>
+      <span>//</span>
+      <span>SECTOR_04-FLAT</span>
+      <span>//</span>
+      <span>RESONANCE 94.2Hz</span>
+      <span>//</span>
+      <span>MY ACCESS ONLY</span>
+      <span>//</span>
+    </div>
+  </div>
+
+  <div class="container">
+    <!-- Cabeçalho SYNK / Chrome -->
+    <header class="archive-header">
+      <div class="header-beam" aria-hidden="true"></div>
+      <span class="corner tl" aria-hidden="true"></span>
+      <span class="corner tr" aria-hidden="true"></span>
+      <span class="corner bl" aria-hidden="true"></span>
+      <span class="corner br" aria-hidden="true"></span>
+
+      <div class="header-top">
+        <a href="main.html" class="back-btn">&lt; VOLTAR</a>
+
+        <div class="header-telemetry" aria-hidden="true">
+          <span>NODE: EXT-04</span>
+          <span class="pipe">|</span>
+          <span>SYNC: 100%</span>
+        </div>
+
+        <div class="header-badges">
+          <span class="mini-badge">v4.01</span>
+          <span class="sys-status">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span id="entryCount">00</span> REGISTROS
+          </span>
+        </div>
+      </div>
+
+      <div class="header-grid">
+        <div class="header-main">
+          <div class="brand-row">
+            <span class="brand-ae">æ</span>
+            <span class="brand-tag">P.O.S. // KWANGYA MEMORY VAULT</span>
+            <span class="brand-line" aria-hidden="true"></span>
+            <span class="brand-code">AE-00:00</span>
+          </div>
+
+          <h1 class="chrome-title" data-text="ærchive">ærchive</h1>
+
+          <p class="header-sub">
+            fragmentos, notas e transmissões salvas sobre o universo aespa.
+          </p>
+
+          <div class="meta-chips" aria-hidden="true">
+            <span class="chip">ae-01</span>
+            <span class="chip">ae-02</span>
+            <span class="chip">ae-03</span>
+            <span class="chip">ae-04</span>
+            <span class="chip accent">FLAT_RESONANCE</span>
+          </div>
+        </div>
+
+        <!-- Emblema prismático æ redondo -->
+        <div class="ae-prism" aria-hidden="true">
+          <div class="prism-ring outer"></div>
+          <div class="prism-ring inner"></div>
+          <span class="prism-glyph">æ</span>
+        </div>
+      </div>
+
+      <div class="header-ruler" aria-hidden="true">
+        <span>00</span>
+        <span>///</span>
+        <span>KWANGYA.LOG</span>
+        <span>///</span>
+        <span>94.2Hz</span>
+      </div>
+    </header>
+
+    <!-- Barra acima da lista -->
+    <div class="list-toolbar">
+      <span>&gt; /vault/aespa/logs</span>
+      <span class="toolbar-dots" aria-hidden="true">æ ▪ æ</span>
+    </div>
+
+    <!-- Área preenchida automaticamente pelo archive.json -->
+    <main id="archiveList" class="archive-list" aria-live="polite">
+      <p class="loading-msg">carregando registros...</p>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <span class="footer-ae" aria-hidden="true">æ</span>
+    aerozonia 00:00 - Todos os direitos reservados
+    <span class="footer-ae" aria-hidden="true">æ</span>
+  </footer>
+
+  <script>
+    (async () => {
+      const listEl = document.getElementById('archiveList');
+      const countEl = document.getElementById('entryCount');
+
+      try {
+        const response = await fetch('./archive.json?v=' + Date.now());
+        if (!response.ok) throw new Error('Falha ao carregar archive.json');
+
+        const entries = await response.json();
+        const visibleEntries = entries.filter((item) => !item.oculto);
+
+        listEl.innerHTML = '';
+        countEl.textContent = String(visibleEntries.length).padStart(2, '0');
+
+        visibleEntries.forEach((item) => {
+          const details = document.createElement('details');
+          details.className = 'entry';
+
+          if (item.corrompido) details.classList.add('corrupted');
+          if (item.aberta) details.setAttribute('open', '');
+
+          const summary = document.createElement('summary');
+          const dateSpan = document.createElement('span');
+          dateSpan.className = 'entry-date';
+          dateSpan.textContent = `[ ${item.data || '00.00.0000'} ]`;
+
+          const titleSpan = document.createElement('span');
+          titleSpan.className = 'entry-title';
+          titleSpan.textContent = item.titulo || 'sem_título';
+
+          summary.appendChild(dateSpan);
+          summary.appendChild(titleSpan);
+
+          const body = document.createElement('div');
+          body.className = 'entry-body';
+          if (item.estilo === 'morse') body.classList.add('morse');
+          if (item.estilo === 'mono') body.classList.add('mono-block');
+
+          if (Array.isArray(item.conteudo)) {
+            item.conteudo.forEach((paragrafo) => {
+              const p = document.createElement('p');
+              p.textContent = paragrafo;
+              body.appendChild(p);
+            });
+          } else {
+            body.textContent = item.conteudo || '';
+          }
+
+          details.appendChild(summary);
+          details.appendChild(body);
+          listEl.appendChild(details);
+        });
+      } catch (err) {
+        listEl.innerHTML =
+          '<div class="error-box">[ERRO 0x04] Não foi possível carregar <code>archive.json</code>: ' +
+          err.message +
+          '</div>';
+      }
+    })();
+  </script>
+</body>
+</html>
