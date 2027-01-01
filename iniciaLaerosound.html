@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>aerosound // ARCHIVE v2.6</title>
+  <link rel="stylesheet" href="iniciaLaerosound.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Share+Tech+Mono&display=swap" rel="stylesheet" />
+  <link rel="shortcut icon" href="imagens/favicon.png" type="image/x-icon">
+</head>
+<body>
+  <!-- Efeito de linhas de monitor (scanlines) -->
+  <div class="scanlines" aria-hidden="true"></div>
+
+  <div class="splash-wrapper" id="splash">
+    <!-- Barra superior -->
+    <header class="top-bar">
+      <div class="top-left">
+        <a href="index.html" class="back-link">← voltar</a>
+        <span class="badge">AEROZONIA.GITHUB.IO</span>
+      </div>
+
+      <div class="status-pill">
+        <span class="status-dot"></span>
+        <span>SYSTEM READY // 00:00</span>
+      </div>
+
+      <div class="top-right">
+        <div>ARCHIVE v2.6 // AES-04</div>
+        <div class="uptime" id="uptime">00:00:00</div>
+      </div>
+    </header>
+
+    <!-- Moldura central -->
+    <main class="hud-container">
+      <span class="corner tl"></span>
+      <span class="corner tr"></span>
+      <span class="corner bl"></span>
+      <span class="corner br"></span>
+
+      <div class="hud-card">
+        <div class="title-area">
+          <h1 class="logo" data-text="aerosound">aerosound</h1>
+          <p class="subtitle">AESPA DISCOGRAPHY AUDIO ARCHIVE // AES // 00:00</p>
+        </div>
+
+        <!-- Equalizador animado (gerado via JS) -->
+        <div class="equalizer" id="equalizer" aria-hidden="true"></div>
+
+        <!-- Caixa de introdução com efeito de digitação -->
+        <div class="intro-box">
+          <p class="typewriter" id="typewriter"></p>
+          <span class="divider">-</span>
+          <p class="intro-sub">acessando dados de álbuns, singles, units &amp; osts do aespa</p>
+        </div>
+
+        <!-- Botão principal -->
+        <div class="action-area">
+          <a class="enter-btn" id="enterBtn" href="aerosound.html">
+            <span class="btn-main">[ ENTRAR NO ARQUIVO ↵ ]</span>
+            <span class="btn-sub">[ ENTER ARCHIVE // SYNK ]</span>
+          </a>
+          <p class="freq-label" id="freqLabel">FREQ: 134.8 MHz // CLICK TO INITIALIZE</p>
+        </div>
+      </div>
+    </main>
+
+    <!-- Rodapé -->
+    <footer class="bottom-bar">
+      <p>24-BIT / 96KHZ FLAC // AES-NET</p>
+      <p>aerozonia 00:00 — todos os direitos reservados</p>
+    </footer>
+  </div>
+
+  <script>
+    // 1. Gera as barras do equalizador dinamicamente
+    const eq = document.getElementById('equalizer');
+    const barCount = 16;
+    const segments = 6;
+
+    for (let i = 0; i < barCount; i++) {
+      const bar = document.createElement('div');
+      bar.className = 'eq-bar';
+      for (let s = 0; s < segments; s++) {
+        const seg = document.createElement('span');
+        seg.className = 'eq-seg';
+        bar.appendChild(seg);
+      }
+      eq.appendChild(bar);
+    }
+
+    const allBars = Array.from(document.querySelectorAll('.eq-bar'));
+
+    function animateEqualizer() {
+      allBars.forEach((bar) => {
+        const level = Math.floor(Math.random() * segments) + 1;
+        const segs = bar.querySelectorAll('.eq-seg');
+        segs.forEach((seg, idx) => {
+          // de baixo para cima
+          const isActive = idx >= segments - level;
+          seg.classList.toggle('active', isActive);
+        });
+      });
+    }
+
+    animateEqualizer();
+    setInterval(animateEqualizer, 210);
+
+    // 2. Efeito de digitação (typewriter) na saudação
+    const greeting = ':: Olá, cara(o) psiconauta... Bem-vinda(o) ao aerosound ::';
+    const typewriterEl = document.getElementById('typewriter');
+    let charIndex = 0;
+
+    function typeNext() {
+      if (charIndex <= greeting.length) {
+        typewriterEl.textContent = greeting.slice(0, charIndex);
+        charIndex++;
+        setTimeout(typeNext, 42);
+      }
+    }
+    typeNext();
+
+    // 3. Cronômetro no canto superior direito
+    const uptimeEl = document.getElementById('uptime');
+    let seconds = 0;
+    setInterval(() => {
+      seconds++;
+      const hrs = String(Math.floor(seconds / 3600)).padStart(2, '0');
+      const mins = String(Math.floor((seconds % 3600) / 60)).padStart(2, '0');
+      const secs = String(seconds % 60).padStart(2, '0');
+      uptimeEl.textContent = `${hrs}:${mins}:${secs}`;
+    }, 1000);
+
+    // 4. Ação ao clicar em "ENTRAR NO ARQUIVO"
+    const enterBtn = document.getElementById('enterBtn');
+    const splash = document.getElementById('splash');
+    const freqLabel = document.getElementById('freqLabel');
+
+    enterBtn.addEventListener('click', (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
+        return;
+      }
+
+      e.preventDefault();
+      const targetUrl = enterBtn.getAttribute('href') || 'aerosound.html';
+      freqLabel.textContent = 'INITIALIZING SYNK // LOADING ARCHIVE...';
+      splash.classList.add('fade-out');
+
+      setTimeout(() => {
+        window.location.href = targetUrl;
+      }, 650);
+    });
+  </script>
+</body>
+</html>

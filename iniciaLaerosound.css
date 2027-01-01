@@ -1,0 +1,461 @@
+@charset "UTF-8";
+
+:root {
+  --bg: #070a14;
+  --grid: rgba(94, 130, 200, 0.09);
+  --panel: rgba(11, 17, 32, 0.78);
+  --border: rgba(96, 210, 255, 0.42);
+  --cyan: #58e1ff;
+  --purple: #b46cff;
+  --green: #4effa1;
+  --text: #e6f1ff;
+  --muted: #7f93b8;
+  --scroll-track: #080d1a;
+  --scroll-thumb: rgba(88, 225, 255, 0.42);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  color-scheme: dark;
+  scrollbar-gutter: stable;
+}
+
+body {
+  min-height: 100dvh;
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(circle at 50% 45%, rgba(65, 118, 255, 0.16), transparent 55%),
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 100% 100%, 34px 34px, 34px 34px;
+  color: var(--text);
+  font-family: 'Share Tech Mono', monospace;
+  overflow-x: clip;
+}
+
+a,
+a:link,
+a:visited,
+a:hover,
+a:active,
+.enter-btn,
+.enter-btn:link,
+.enter-btn:visited,
+.enter-btn:hover,
+.enter-btn:active {
+  text-decoration: none;
+}
+
+/* Cursor customizado — Desktop (troca no hover de links/botões) */
+@media (hover: hover) and (pointer: fine) {
+  html,
+  body {
+    cursor: url("imagens/cursorStar.png") 4 4, auto;
+  }
+
+  a,
+  a *,
+  button,
+  button *,
+  [role="button"],
+  [role="button"] *,
+  .enter-btn,
+  .enter-btn *,
+  .back-link,
+  .back-link * {
+    cursor: url("imagens/pointerStar.png") 6 2, pointer;
+  }
+}
+
+/* Barra lateral de rolagem — Desktop (mesma paleta do aerosound) */
+@media (min-width: 769px) {
+  html,
+  body {
+    scrollbar-width: thin;
+    scrollbar-color: var(--scroll-thumb) var(--scroll-track);
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--scroll-track);
+    border-left: 1px solid rgba(96, 210, 255, 0.14);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, var(--cyan), var(--purple));
+    border: 2px solid var(--scroll-track);
+    border-radius: 999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, #9cf0ff, var(--purple));
+  }
+}
+
+/* Scanlines sutis */
+.scanlines {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.02),
+    rgba(255, 255, 255, 0.02) 1px,
+    transparent 1px,
+    transparent 4px
+  );
+  z-index: 10;
+}
+
+.splash-wrapper {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 20px 28px;
+  overflow-x: clip;
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.splash-wrapper.fade-out {
+  opacity: 0;
+  transform: scale(0.985);
+}
+
+/* Topo */
+.top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+.top-left {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.back-link {
+  color: var(--text);
+  transition: color 0.2s;
+}
+
+.back-link:hover {
+  color: var(--cyan);
+}
+
+.badge {
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 2px 8px;
+  border-radius: 3px;
+  font-size: 0.68rem;
+}
+
+.status-pill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--green);
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--green);
+  box-shadow: 0 0 8px var(--green);
+  animation: pulse 1.6s infinite;
+}
+
+.top-right {
+  text-align: right;
+  line-height: 1.3;
+}
+
+.uptime {
+  font-size: 0.72rem;
+  color: var(--cyan);
+}
+
+/* Área central */
+.hud-container {
+  position: relative;
+  width: min(760px, 100%);
+  margin: 32px auto;
+  padding: 22px;
+}
+
+/* Cantos de visor [ ] */
+.corner {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border-color: rgba(145, 195, 255, 0.65);
+  border-style: solid;
+}
+
+.corner.tl { top: 0; left: 0; border-width: 1.5px 0 0 1.5px; }
+.corner.tr { top: 0; right: 0; border-width: 1.5px 1.5px 0 0; }
+.corner.bl { bottom: 0; left: 0; border-width: 0 0 1.5px 1.5px; }
+.corner.br { bottom: 0; right: 0; border-width: 0 1.5px 1.5px 0; }
+
+.hud-card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 36px 28px 32px;
+  box-shadow:
+    0 0 28px rgba(88, 225, 255, 0.12),
+    inset 0 0 24px rgba(88, 225, 255, 0.05);
+  backdrop-filter: blur(6px);
+  text-align: center;
+}
+
+/* Título metálico */
+.logo {
+  font-family: 'Orbitron', sans-serif;
+  font-size: clamp(2.1rem, 7vw, 4.4rem);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  background: linear-gradient(180deg, #ffffff 0%, #c6e9ff 48%, #5ca8c9 52%, #dff6ff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 14px rgba(88, 225, 255, 0.45));
+}
+
+.subtitle {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 3px 10px;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+  border: 1px solid rgba(127, 147, 184, 0.3);
+  border-radius: 3px;
+  max-width: 100%;
+}
+
+/* Equalizador */
+.equalizer {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 8px;
+  height: 76px;
+  margin: 30px auto 26px;
+  max-width: 520px;
+}
+
+.eq-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+}
+
+.eq-seg {
+  height: 8px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.06);
+  transition: background 0.16s ease, box-shadow 0.16s ease;
+}
+
+.eq-bar .eq-seg:nth-child(1).active { background: var(--green); box-shadow: 0 0 8px var(--green); }
+.eq-bar .eq-seg:nth-child(2).active { background: var(--purple); box-shadow: 0 0 8px var(--purple); }
+.eq-bar .eq-seg:nth-child(3).active { background: #8c82ff; box-shadow: 0 0 7px #8c82ff; }
+.eq-bar .eq-seg:nth-child(4).active { background: var(--cyan); box-shadow: 0 0 7px var(--cyan); }
+.eq-bar .eq-seg:nth-child(5).active { background: #3cb8ff; }
+.eq-bar .eq-seg:nth-child(6).active { background: #2c88e8; }
+
+/* Caixa de introdução */
+.intro-box {
+  border: 1px solid rgba(127, 147, 184, 0.32);
+  border-radius: 6px;
+  padding: 16px 14px;
+  margin: 0 auto 28px;
+  max-width: 560px;
+  background: rgba(6, 10, 20, 0.55);
+}
+
+.typewriter {
+  min-height: 1.4em;
+  font-size: 0.96rem;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+.typewriter::after {
+  content: '█';
+  margin-left: 4px;
+  color: var(--cyan);
+  animation: blink 0.9s steps(1) infinite;
+}
+
+.divider {
+  display: block;
+  margin: 6px 0;
+  color: var(--muted);
+}
+
+.intro-sub {
+  font-size: 0.78rem;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+/* Botão Entrar */
+.enter-btn {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 14px 36px;
+  border: 1.5px solid var(--cyan);
+  border-radius: 6px;
+  background: rgba(14, 34, 58, 0.75);
+  color: #ffffff;
+  font-family: 'Orbitron', sans-serif;
+  cursor: pointer;
+  box-shadow: 0 0 18px rgba(88, 225, 255, 0.25);
+  transition: transform 0.18s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.btn-main {
+  font-size: 0.98rem;
+  letter-spacing: 0.08em;
+}
+
+.btn-sub {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.72rem;
+  color: var(--cyan);
+  letter-spacing: 0.12em;
+}
+
+.enter-btn:hover {
+  background: rgba(24, 62, 98, 0.9);
+  box-shadow: 0 0 26px rgba(88, 225, 255, 0.55);
+  transform: translateY(-2px);
+}
+
+.enter-btn:active {
+  transform: translateY(0);
+}
+
+.freq-label {
+  margin-top: 12px;
+  font-size: 0.72rem;
+  color: var(--muted);
+  letter-spacing: 0.08em;
+}
+
+/* Rodapé */
+.bottom-bar {
+  text-align: center;
+  font-size: 0.7rem;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+/* Animações */
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+
+@keyframes blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+
+/* Mobile (inclui Galaxy S10e em 360px): oculta barra lateral sem travar rolagem */
+@media (max-width: 768px) {
+  html {
+    scrollbar-gutter: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  body {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  html::-webkit-scrollbar,
+  body::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
+  }
+
+  .splash-wrapper {
+    padding: 14px 12px calc(18px + env(safe-area-inset-bottom));
+  }
+
+  .top-bar {
+    flex-wrap: wrap;
+    justify-content: center;
+    text-align: center;
+    gap: 8px;
+  }
+
+  .top-left {
+    justify-content: center;
+  }
+
+  .top-right {
+    text-align: center;
+  }
+
+  .hud-container {
+    margin: 16px auto;
+    padding: 10px;
+  }
+
+  .hud-card {
+    padding: 24px 14px 20px;
+  }
+
+  .subtitle {
+    letter-spacing: 0.06em;
+    font-size: 0.66rem;
+  }
+
+  .typewriter {
+    font-size: 0.86rem;
+  }
+
+  .equalizer {
+    gap: 4px;
+    height: 58px;
+    margin: 22px auto 20px;
+  }
+
+  .enter-btn {
+    width: 100%;
+    padding: 14px 12px;
+  }
+
+  .btn-main {
+    font-size: 0.84rem;
+    letter-spacing: 0.04em;
+  }
+}
