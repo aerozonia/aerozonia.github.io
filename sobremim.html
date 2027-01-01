@@ -9,54 +9,94 @@
 </head>
 <body>
 
-  <div class="container">
-    
-    <!-- HEADER -->
-    <header class="header-container">
+  <div class="zine-shell">
+
+    <!-- HEADER EDITORIAL -->
+    <header class="zine-header">
+      <div class="header-halo" aria-hidden="true"></div>
       <img class="header-bg" src="./imagens/simbolo index.png" alt="Símbolo aerozonia">
+      <p class="issue-tag">EDIÇÃO 00:00 // ARQUIVO PESSOAL</p>
     </header>
 
-    <!-- TEXTO INFINITO -->
+    <!-- FAIXA CONTÍNUA -->
     <nav class="marquee-container" aria-label="Faixa de destaque">
-      <div class="marquee">
-        aerozonia 00:00 :: psiconauta :: sobre :: desenvolvedora & artista digital :: exploração estética :: infinito ::
+      <div class="marquee-track">
+        <span>aerozonia 00:00 :: psiconauta :: sobre :: desenvolvedora &amp; artista digital :: exploração estética :: infinito ::&nbsp;</span>
+        <span aria-hidden="true">aerozonia 00:00 :: psiconauta :: sobre :: desenvolvedora &amp; artista digital :: exploração estética :: infinito ::&nbsp;</span>
       </div>
     </nav>
 
-    <!-- IMAGEM FLUTUANTE ESQUERDA -->
-    <aside class="aside01">
-      <img src="./imagens/meditacaoSOBREMIM.png" alt="Meditação SOBRE MIM" width="200" height="300" class="flutuante">
-    </aside>
+    <!-- GRID ASSIMÉTRICO -->
+    <div class="zine-grid">
 
-    <!-- TEXTO PRINCIPAL -->
-    <main>
-      <h1>:: SOBRE ::</h1>
-      <p id="paragrafo-1">
-        Olá, cara(o) psiconauta... Meu nome é Luiza, mas prefiro me identificar online como <strong>aerozonia</strong>! Desde já deixo claro que tenho um papel bonito que confirma que sou uma programadora de sistemas e agora estou me aventurando no mundo do web design. Como esta página é "sobre", talvez eu devesse tentar criar uma boa impressão, certo?! A questão é que, realmente, não curto muito esse lance de escrever sobre mim desse jeito. De qualquer forma, no momento, gostaria que você soubesse que adoro desenhar, perder algumas horas de vida no Twitter e sou uma <strong>MYSONE</strong> (fã do aespa e do SNSD).
-      </p>
+      <!-- ESQUERDA: ABAS DE NAVEGAÇÃO -->
+      <aside class="rail-left">
+        <nav class="tab-card" aria-label="Índice da página">
+          <div class="tab-title">ÍNDICE</div>
+          <ul class="tab-list">
+            <li><a href="main.html"><span>01</span> Início</a></li>
+            <li><a href="galeria.html"><span>02</span> Galeria</a></li>
+            <li><a href="aeroblog.html"><span>03</span>Blog</a></li>
+            <li><a href="surtos.html"><span>04</span>Surtos</a></li>
+            <li><a href="iniciaLaerosound.html"><span>04</span>aerosound</a></li>
+            <li><a href="ocs.html"><span>04</span>OCs</a></li>
+          </ul>
+        </nav>
+      </aside>
 
-      <!-- Imagem flutuante central (mobile) -->
-      <div class="flutuante-mobile">
-        <img src="./imagens/meditacaoSOBREMIM.png" alt="Meditação SOBRE MIM" width="180" height="270">
-      </div>
+      <!-- CENTRO: FOLHA DE ZINE -->
+      <main class="zine-sheet">
+        <div class="sheet-meta">
+          <span>REF: AERO-SOBRE</span>
+          <span class="pill-live">LIBRA // WIP</span>
+        </div>
 
-      <p id="paragrafo-2">
-        Este site estará constantemente em construção, porque minha alma libriana não me permite aquietar a mente, então tenho a necessidade de mudar muito de ideia sobre tudo o tempo todo... Além disso, estou brincando com CSS para torná-lo responsivo na medida do possível. As páginas ainda não estão 100%, mas sinta-se à vontade para dar uma olhadinha mesmo assim.
-      </p>
-    </main>
+        <h1>:: SOBRE ::</h1>
 
-    <!-- COLUNA DIREITA RESERVADA -->
-    <aside class="aside02"></aside>
+        <div class="tags-row">
+          <span class="tag">libriana</span>
+          <span class="tag">dev</span>
+          <span class="tag">desenho</span>
+          <span class="tag">MYSONE</span>
+        </div>
 
-    <!-- BOTÃO DE VOLTAR -->
-    <div class="back-button">
-      <a href="main.html">[ VOLTAR ]</a>
+        <p id="paragrafo-1" class="lead-copy">
+          Olá, cara(o) psiconauta... Meu nome é Luiza, mas prefiro me identificar online como <strong>aerozonia</strong>! Desde já deixo claro que tenho um papel bonito que confirma que sou uma programadora de sistemas e agora estou me aventurando no mundo do web design. Como esta página é "sobre", talvez eu devesse tentar criar uma boa impressão, certo?! A questão é que, realmente, não curto muito esse lance de escrever sobre mim desse jeito. De qualquer forma, no momento, gostaria que você soubesse que adoro desenhar, perder algumas horas de vida no Twitter e sou uma <strong>MYSONE</strong> (fã do aespa e do SNSD).
+        </p>
+
+        <blockquote id="paragrafo-2" class="marginalia">
+          <span class="marginalia-label">NOTA DE RODAPÉ</span>
+          <p>
+            Este site estará constantemente em construção, porque minha alma libriana não me permite aquietar a mente, então tenho a necessidade de mudar muito de ideia sobre tudo o tempo todo... Além disso, estou brincando com CSS para torná-lo responsivo na medida do possível. As páginas ainda não estão 100%, mas sinta-se à vontade para dar uma olhadinha mesmo assim.
+          </p>
+        </blockquote>
+      </main>
+
+      <!-- DIREITA: ETIQUETA TÉCNICA (SEM REPETIR A BIO) -->
+      <aside class="rail-right">
+        <div class="ticket-card">
+          <div class="ticket-head">
+            <span class="dot"></span> ESPECIFICAÇÕES
+          </div>
+          <dl class="ticket-rows">
+            <div><dt>Camada</dt><dd>Zine + Glass</dd></div>
+            <div><dt>Tipos</dt><dd>Michroma / Kalam</dd></div>
+            <div><dt>Grade</dt><dd>Subgrid / Flex</dd></div>
+            <div><dt>Ponteiros</dt><dd>Hover em destaque</dd></div>
+          </dl>
+        </div>
+      </aside>
+
     </div>
 
-    <!-- RODAPÉ -->
+    <div class="back-button">
+      <a href="index.html">[ VOLTAR ]</a>
+    </div>
+
     <footer>
       © aerozonia 00:00 - Todos os direitos reservados
     </footer>
+
   </div>
 
 </body>
