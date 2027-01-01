@@ -11,6 +11,21 @@
   <link rel="shortcut icon" href="imagens/favicon.png" type="image/x-icon">
 </head>
 <body>
+  <!-- Cursor HUD customizado (desktop) -->
+  <div class="hud-cursor" id="hudCursor" aria-hidden="true">
+    <svg class="cursor-default" viewBox="0 0 32 32" width="32" height="32">
+      <circle cx="16" cy="16" r="8" fill="none" stroke="#58e1ff" stroke-width="1.5" />
+      <circle cx="16" cy="16" r="2.2" fill="#58e1ff" />
+      <path d="M16 2v5M16 25v5M2 16h5M25 16h5" stroke="#58e1ff" stroke-width="1.6" stroke-linecap="round" />
+    </svg>
+    <svg class="cursor-hover" viewBox="0 0 36 36" width="36" height="36">
+      <polygon points="18,2 21.5,12.5 32,12.5 23.5,19 26.8,30 18,23.2 9.2,30 12.5,19 4,12.5 14.5,12.5"
+               fill="rgba(180, 108, 255, 0.35)" stroke="#b46cff" stroke-width="1.6" stroke-linejoin="round" />
+      <polygon points="18,9 20,15.5 26.5,18 20,20.5 18,27 16,20.5 9.5,18 16,15.5"
+               fill="#58e1ff" />
+    </svg>
+  </div>
+
   <!-- Efeito de linhas de monitor (scanlines) -->
   <div class="scanlines" aria-hidden="true"></div>
 
@@ -18,8 +33,9 @@
     <!-- Barra superior -->
     <header class="top-bar">
       <div class="top-left">
-        <a href="index.html" class="back-link">← voltar</a>
+        <a href="main.html" class="back-link">← voltar</a>
         <span class="badge">AEROZONIA.GITHUB.IO</span>
+        <button class="sound-btn" id="soundBtn" type="button">SOUND: OFF</button>
       </div>
 
       <div class="status-pill">
@@ -75,7 +91,38 @@
   </div>
 
   <script>
-    // 1. Gera as barras do equalizador dinamicamente
+    // 1. Cursor HUD animado (desktop)
+    const hudCursor = document.getElementById('hudCursor');
+    const isFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+    if (hudCursor && isFinePointer) {
+      let targetX = -100;
+      let targetY = -100;
+      let currentX = -100;
+      let currentY = -100;
+
+      window.addEventListener('mousemove', (e) => {
+        targetX = e.clientX;
+        targetY = e.clientY;
+        const interactive = e.target.closest('a, button, [role="button"], .enter-btn, .back-link, .sound-btn');
+        hudCursor.classList.toggle('is-link', Boolean(interactive));
+      }, { passive: true });
+
+      document.addEventListener('mouseleave', () => {
+        targetX = -100;
+        targetY = -100;
+      });
+
+      function tickCursor() {
+        currentX += (targetX - currentX) * 0.25;
+        currentY += (targetY - currentY) * 0.25;
+        hudCursor.style.transform = `translate3d(${currentX}px, ${currentY}px, 0)`;
+        requestAnimationFrame(tickCursor);
+      }
+      tickCursor();
+    }
+
+    // 2. Gera as barras do equalizador dinamicamente
     const eq = document.getElementById('equalizer');
     const barCount = 16;
     const segments = 6;
@@ -98,7 +145,6 @@
         const level = Math.floor(Math.random() * segments) + 1;
         const segs = bar.querySelectorAll('.eq-seg');
         segs.forEach((seg, idx) => {
-          // de baixo para cima
           const isActive = idx >= segments - level;
           seg.classList.toggle('active', isActive);
         });
@@ -108,7 +154,7 @@
     animateEqualizer();
     setInterval(animateEqualizer, 210);
 
-    // 2. Efeito de digitação (typewriter) na saudação
+    // 3. Efeito de digitação (typewriter) na saudação
     const greeting = ':: Olá, cara(o) psiconauta... Bem-vinda(o) ao aerosound ::';
     const typewriterEl = document.getElementById('typewriter');
     let charIndex = 0;
@@ -122,7 +168,7 @@
     }
     typeNext();
 
-    // 3. Cronômetro no canto superior direito
+    // 4. Cronômetro no canto superior direito
     const uptimeEl = document.getElementById('uptime');
     let seconds = 0;
     setInterval(() => {
@@ -133,7 +179,81 @@
       uptimeEl.textContent = `${hrs}:${mins}:${secs}`;
     }, 1000);
 
-    // 4. Ação ao clicar em "ENTRAR NO ARQUIVO"
+    // 5. Som ambiente misterioso (Web Audio API)
+    let audioCtx = null;
+    let isAudioOn = false;
+    let masterGain = null;
+    const soundBtn = document.getElementById('soundBtn');
+
+    function toggleMysterySound() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AudioContext();
+
+        masterGain = audioCtx.createGain();
+        masterGain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+        masterGain.connect(audioCtx.destination);
+
+        const filter = audioCtx.createBiquadFilter();
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(420, audioCtx.currentTime);
+        filter.Q.setValueAtTime(3.2, audioCtx.currentTime);
+        filter.connect(masterGain);
+
+        const oscA = audioCtx.createOscillator();
+        oscA.type = 'sawtooth';
+        oscA.frequency.setValueAtTime(55, audioCtx.currentTime);
+
+        const oscB = audioCtx.createOscillator();
+        oscB.type = 'triangle';
+        oscB.frequency.setValueAtTime(82.8, audioCtx.currentTime);
+
+        const lfo = audioCtx.createOscillator();
+        const lfoGain = audioCtx.createGain();
+        lfo.frequency.setValueAtTime(0.14, audioCtx.currentTime);
+        lfoGain.gain.setValueAtTime(190, audioCtx.currentTime);
+        lfo.connect(lfoGain);
+        lfoGain.connect(filter.frequency);
+
+        oscA.connect(filter);
+        oscB.connect(filter);
+        oscA.start();
+        oscB.start();
+        lfo.start();
+
+        setInterval(() => {
+          if (!isAudioOn || !audioCtx) return;
+          const now = audioCtx.currentTime;
+          const blip = audioCtx.createOscillator();
+          const blipGain = audioCtx.createGain();
+          blip.type = 'sine';
+          blip.frequency.setValueAtTime(Math.random() > 0.5 ? 880 : 660, now);
+          blipGain.gain.setValueAtTime(0.0001, now);
+          blipGain.gain.exponentialRampToValueAtTime(0.018, now + 0.02);
+          blipGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.22);
+          blip.connect(blipGain);
+          blipGain.connect(audioCtx.destination);
+          blip.start(now);
+          blip.stop(now + 0.24);
+        }, 3400);
+      }
+
+      isAudioOn = !isAudioOn;
+      const now = audioCtx.currentTime;
+      masterGain.gain.cancelScheduledValues(now);
+      masterGain.gain.setTargetAtTime(isAudioOn ? 0.08 : 0.0001, now, 0.25);
+
+      if (soundBtn) {
+        soundBtn.textContent = isAudioOn ? 'SOUND: ON' : 'SOUND: OFF';
+        soundBtn.classList.toggle('is-on', isAudioOn);
+      }
+    }
+
+    if (soundBtn) {
+      soundBtn.addEventListener('click', toggleMysterySound);
+    }
+
+    // 6. Ação ao clicar em "ENTRAR NO ARQUIVO"
     const enterBtn = document.getElementById('enterBtn');
     const splash = document.getElementById('splash');
     const freqLabel = document.getElementById('freqLabel');
@@ -144,6 +264,9 @@
       }
 
       e.preventDefault();
+      if (!isAudioOn) {
+        toggleMysterySound();
+      }
       const targetUrl = enterBtn.getAttribute('href') || 'aerosound.html';
       freqLabel.textContent = 'INITIALIZING SYNK // LOADING ARCHIVE...';
       splash.classList.add('fade-out');
